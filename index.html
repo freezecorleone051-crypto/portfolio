@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<!-- Coordonnées, portrait et galerie de sites : chercher PROFIL et SITES dans le script, en bas de page. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Jenovic Mutala, développeur logiciel et web à Lubumbashi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jenovic Mutala, développeur logiciel et web à Lubumbashi (RDC) : logiciels de gestion, sites web, automatisation Python et réseaux.">
+<meta property="og:title" content="Jenovic Mutala, développeur logiciel et web">
+<meta property="og:description" content="Je conçois, développe et transforme les idées en solutions numériques.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:image" content="https://jenovicmutala.pages.dev/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+<style>
+/* Noir, blanc, bleu électrique. Un seul motif : des fils emmêlés qui ressortent rangés. */
+:root{--noir:#000;--plan:#0b0d13;--trait:#252a35;--gris:#a5abb9;--blanc:#fff;--bleu:#1f45ff;--arc:#8ea9ff;--l:100vw;--marge:max(20px,min(5vw,72px));--bord:max(var(--marge),calc(var(--l)/2 - 620px));--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noir);color:var(--blanc);color-scheme:dark;font:400 17px/1.6 "Mona Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-weight:560;font-stretch:108%;line-height:1.05;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(36px,5.2vw,60px)}h3{font-size:clamp(30px,3.7vw,46px)}h4{font-size:18px;font-weight:600;line-height:1.3}
+p{text-wrap:pretty}a{color:inherit}img,svg,canvas{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--arc);outline-offset:3px;border-radius:4px}
+.bande{padding:clamp(88px,11vw,168px) var(--marge) 0}.bande>*{max-width:1240px;margin-inline:auto}
+.gris{color:var(--gris)}.note{font-size:14px;line-height:1.5;color:var(--gris)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:99px;background:var(--bleu);color:#fff;font-weight:560;text-decoration:none;border:1px solid var(--bleu);transition:background .2s,color .2s,border-color .2s}
+.btn.vide{background:none;border-color:#4a5163}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(hover:hover){.btn:hover{background:#fff;border-color:#fff;color:#000}.btn.vide:hover{background:#fff;border-color:#fff;color:#000}}
+</style>
+</head>
+<body>
+<style>
+.saut{position:absolute;left:16px;top:-60px;z-index:60;background:#fff;color:#000;padding:10px 16px;border-radius:8px}.saut:focus{top:12px}
+#barre{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:28px;height:64px;padding:0 var(--bord);background:#000;border-bottom:1px solid transparent;transition:border-color .3s}
+#barre.descendu{border-color:var(--trait)}
+.marque{font-weight:620;font-stretch:112%;letter-spacing:-.01em;text-decoration:none;margin-right:auto;white-space:nowrap;padding:9px 0}
+#barre nav{display:none;gap:26px;font-size:15px}#barre nav a{color:var(--gris);text-decoration:none;padding:12px 0;position:relative;transition:color .2s}
+#barre nav a[aria-current]{color:#fff}
+#barre nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;background:var(--bleu);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}#barre nav a[aria-current]::after{transform:none}
+#barre .btn{display:none;min-height:40px;padding:0 18px;font-size:15px}
+#ouvrir{min-height:44px;padding:0 4px;font-weight:560}
+#menu{position:fixed;inset:64px 0 0;z-index:39;background:#000;padding:20px var(--marge) 32px;display:flex;flex-direction:column;overflow-y:auto}#menu[hidden]{display:none}
+#menu a:not(.btn){display:block;padding:13px 0;border-bottom:1px solid var(--trait);text-decoration:none;font-size:26px;font-weight:540;font-stretch:108%;letter-spacing:-.015em}#menu .btn{margin-top:28px}
+@media(min-width:960px){#barre nav{display:flex}#barre .btn{display:inline-flex}#ouvrir,#menu{display:none!important}}
+
+#accueil{position:relative;display:grid;gap:26px;padding:clamp(20px,4.4vw,60px) var(--marge) 0;max-width:1384px;margin-inline:auto}
+#accueil h1{font-size:min(11vw,88px);line-height:1;font-weight:570}#accueil h1 span{display:block;white-space:nowrap}
+.accroche{font-size:clamp(20px,2vw,25px);line-height:1.35;letter-spacing:-.01em;max-width:24em}
+.gestes{display:flex;flex-wrap:wrap;gap:10px}.gestes .btn{flex:1 1 auto}@media(max-width:480px){.gestes .btn{font-size:15.5px;padding:0 13px}}
+#metier{position:relative;height:clamp(270px,38vh,320px);margin-inline:calc(var(--marge)*-1)}
+#fils{position:absolute;inset:0;width:100%;height:100%}
+#portrait{position:absolute;left:33%;top:0;width:44%;max-width:190px;height:100%}
+#metier span{position:absolute;font-size:14px;line-height:1;color:var(--gris)}#metier .idee{left:var(--bord);bottom:2px}
+#metier .module{right:var(--bord);top:calc(50% + (var(--g) - 2)*19% - 33px);color:#fff}
+.qui{display:grid;gap:22px}.titres{display:flex;flex-wrap:wrap;gap:8px 0;font-weight:560;line-height:1.2;margin-left:-13px;overflow:hidden;align-content:start}.titres li{padding:0 12px;border-left:1px solid #596074;margin-left:-1px}
+@media(min-width:960px){
+#accueil{grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:48px;row-gap:0}
+#accueil h1{grid-row:1/3}.accroche{padding-top:10px}.gestes{margin-top:26px}.gestes .btn{flex:none}
+#metier{grid-column:1/-1;height:clamp(340px,50vh,470px);margin:18px calc(50% - var(--l)/2) 0}
+#portrait{left:52%;width:23%;max-width:330px}#metier span{font-size:15px}#metier .module{top:calc(50% + (var(--g) - 2)*19% - 41px)}
+.qui{grid-column:1/-1;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:48px;padding-top:26px}}
+@media(hover:hover){#barre nav a:hover{color:#fff}}
+</style>
+<a class="saut" href="#accueil">Aller au contenu</a>
+<header id="barre">
+  <a class="marque" href="#accueil">Jenovic Mutala</a>
+  <nav aria-label="Navigation principale">
+    <a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#entrepreneuriat">Entrepreneuriat</a><a href="#services">Services</a><a href="#processus">Méthode</a>
+  </nav>
+  <a class="btn" href="#contact">Me contacter</a>
+  <button id="ouvrir" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+</header>
+<div id="menu" hidden>
+  <a href="#apropos">À propos</a><a href="#competences">Compétences</a><a href="#projets">Projets</a><a href="#entrepreneuriat">Entrepreneuriat</a><a href="#services">Services</a><a href="#processus">Méthode</a>
+  <a class="btn" href="#contact">Me contacter</a>
+</div>
+<main>
+<section id="accueil">
+  <h1>Bonjour, je suis <span>Jenovic Mutala.</span></h1>
+  <p class="accroche">Je conçois, développe et transforme les idées en solutions numériques.</p>
+  <div class="gestes"><a class="btn" href="#projets">Découvrir mes projets</a><a class="btn vide" href="#contact">Me contacter</a></div>
+  <figure id="metier" role="img" aria-label="Portrait de Jenovic Mutala. Derrière lui, des fils emmêlés, une idée, ressortent rangés en cinq faisceaux : ventes, stock, caisse, clients, rapports.">
+    <canvas id="fils"></canvas>
+    <div id="portrait"></div>
+    <span class="idee">une idée</span>
+    <span class="module" style="--g:0">ventes</span><span class="module" style="--g:1">stock</span><span class="module" style="--g:2">caisse</span><span class="module" style="--g:3">clients</span><span class="module" style="--g:4">rapports</span>
+  </figure>
+  <div class="qui">
+    <p>Développeur logiciel et web, étudiant en Informatique de Gestion Appliquée aux Entreprises (IAGE) et entrepreneur technologique à Lubumbashi, en République démocratique du Congo. Il est <time id="heure">midi</time> ici.</p>
+    <ul class="titres"><li>Software Developer</li><li>Web Developer</li><li>Business IT Solutions</li><li>Entrepreneur</li></ul>
+  </div>
+</section>
+<style>
+#apropos{display:grid;gap:36px}#apropos>*{width:100%}
+.enonce{font-size:clamp(26px,3.5vw,44px);line-height:1.2;font-weight:480;font-stretch:104%;letter-spacing:-.018em}
+.recit{display:grid;gap:20px;color:#d5d9e3}
+.verbes{display:grid;gap:26px}.verbes dt{font-size:22px;font-weight:560;margin-bottom:6px}.verbes dd{color:var(--gris)}.verbes>div{border-top:1px solid var(--trait);padding-top:18px}
+@media(min-width:700px){.recit{grid-template-columns:1fr 1fr;gap:40px}.verbes{grid-template-columns:repeat(3,1fr);gap:32px;margin-top:20px}}
+</style>
+<section id="apropos" class="bande">
+  <h2>À propos</h2>
+  <p class="enonce">« Je transforme les idées en solutions numériques et les entreprises en systèmes intelligents. »</p>
+  <div class="recit">
+    <p>J'étudie l'Informatique de Gestion Appliquée aux Entreprises. C'est un métier à deux faces : comprendre comment une entreprise achète, vend et compte, puis écrire le logiciel qui l'aide à le faire mieux.</p>
+    <p>Développement, entrepreneuriat, technologies, digitalisation des entreprises : tout se rejoint quand un stock ne correspond plus, qu'une caisse ne tombe pas juste ou qu'une commande se perd. Ce sont ces problèmes-là que je veux résoudre.</p>
+  </div>
+  <dl class="verbes">
+    <div><dt>Apprendre</dt><dd>De l'interface au câble réseau, j'apprends ce que le projet exige et je l'applique aussitôt.</dd></div>
+    <div><dt>Concevoir</dt><dd>Je pars du terrain, puis je dessine les écrans, les rôles et le modèle de données.</dd></div>
+    <div><dt>Développer</dt><dd>Je construis des outils concrets. AIROBI ERP, plus bas, en est l'exemple le plus complet.</dd></div>
+  </dl>
+</section>
+<style>
+#competences{max-width:none}#competences .deux{display:flex;flex-direction:column;gap:22px}
+#competences .intro{display:contents}#competences .autour{order:3}
+.intro{display:grid;gap:18px;align-content:start}.intro>p{font-size:clamp(19px,1.7vw,22px);line-height:1.45;color:#d5d9e3;max-width:30em}
+.plaque{width:100%;height:auto;overflow:visible;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.plaque *{vector-effect:non-scaling-stroke}.plaque g *{fill:none;stroke:#fff;stroke-opacity:.62;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round}
+.plaque .tranche{fill:#07090e;stroke:#2f3646;stroke-opacity:1;stroke-width:1}.plaque .dessus{fill:#10131b;stroke:#4c566d;stroke-opacity:1;transition:fill .3s}
+.plaque .plein{fill:var(--bleu);stroke:none}.plaque .rond{fill:#10131b}
+.pile{position:relative;display:grid;gap:14px}.pile li{display:grid;grid-template-columns:clamp(116px,30vw,190px) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:center}
+.pile h3,.pile h4{font-size:22px;line-height:1.25;letter-spacing:-.01em;font-weight:580;font-stretch:100%}.pile .techno{font-weight:560;color:var(--arc);margin:2px 0 4px}.pile .gris{font-size:16px;line-height:1.45}
+#systeme::before,#systeme::after{content:"";position:absolute;left:calc(clamp(116px,30vw,190px)/2 - 1px);top:60px;bottom:60px;width:2px;background:#39415a}
+#systeme::after{background:linear-gradient(transparent,#fff) 0 -120px/2px 110px no-repeat;animation:courant 5s linear infinite}
+@keyframes courant{to{background-position:0 calc(100% + 120px)}}
+#systeme .plaque{position:relative;z-index:1}#systeme .dessus{animation:passe 5s linear infinite;animation-delay:calc(var(--i)*.86s - .1s)}
+@keyframes passe{0%,30%,100%{fill:#10131b}7%{fill:#1b36b8}}
+
+.autour{padding-top:26px;border-top:1px solid var(--trait)}
+@media(min-width:960px){#competences .deux{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}#competences .intro{display:grid;position:sticky;top:110px}.autour{margin-top:28px}}
+@media(hover:hover){.pile li:hover .plaque{transform:translateY(-5px)}.pile li:hover .dessus{fill:#1b36b8;animation:none!important}}
+</style>
+<section id="competences" class="bande">
+  <div class="deux">
+    <div class="intro">
+      <h2>Compétences techniques</h2>
+      <p>Un logiciel tient sur plusieurs étages. Je travaille sur toute la hauteur, de l'écran que l'on touche jusqu'au câble qui transporte les données.</p>
+      <ul class="pile autour">
+        <li data-motif="boucle"><div><h3>Automatisation</h3><p class="techno">Python, Telegram Bot</p><p class="gris">Les tâches répétitives, confiées à un script.</p></div></li>
+        <li data-motif="branche"><div><h3>Outils</h3><p class="techno">Git et GitHub</p><p class="gris">Chaque version du code, conservée et partagée.</p></div></li>
+      </ul>
+    </div>
+    <ul class="pile" id="systeme">
+      <li data-motif="fenetre"><div><h3>Frontend</h3><p class="techno">HTML, CSS, JavaScript</p><p class="gris">Ce que l'utilisateur voit, touche et comprend.</p></div></li>
+      <li data-motif="code"><div><h3>Backend</h3><p class="techno">Python, Django</p><p class="gris">Les règles métier, les comptes et les permissions.</p></div></li>
+      <li data-motif="table"><div><h3>Base de données</h3><p class="techno">PostgreSQL</p><p class="gris">Des données structurées, reliées et fiables.</p></div></li>
+      <li data-motif="conteneurs"><div><h3>Infrastructure</h3><p class="techno">Docker, Redis</p><p class="gris">Le même environnement partout, et du cache pour aller vite.</p></div></li>
+      <li data-motif="reseau"><div><h3>Réseaux</h3><p class="techno">TCP/IP, LAN, adressage IP</p><p class="gris">Les adresses, les équipements et les câbles.</p></div></li>
+    </ul>
+  </div>
+</section>
+<style>
+.projet{padding-top:clamp(72px,9vw,140px)}#airobi{padding-top:clamp(44px,5vw,72px)}
+.tete{display:grid;gap:16px;margin-bottom:clamp(28px,3.4vw,48px)}.tete p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#d5d9e3;max-width:36em}.tete .btn{justify-self:start}
+.tete>div{display:grid;gap:18px}@media(min-width:960px){.tete{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:start}}
+.large{width:var(--l);margin-inline:calc(50% - var(--l)/2)}
+#rail{display:flex;gap:clamp(12px,1.6vw,24px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--bord);scroll-padding-inline:var(--bord);scrollbar-width:none}#rail::-webkit-scrollbar{display:none}
+#rail figure{flex:0 0 min(1000px,80vw);scroll-snap-align:start}
+.ecran{display:block;width:100%;border-radius:clamp(8px,1vw,14px);overflow:hidden;border:1px solid #39415a;background:#141a26;cursor:zoom-in;transition:border-color .25s}.ecran img{width:100%;height:auto}
+#rail figcaption{margin-top:14px;font-size:16px;line-height:1.45;color:var(--gris);max-width:44em}#rail b{color:#fff;font-weight:560;display:block}
+.pilote{display:flex;align-items:center;gap:20px;margin-top:22px;border-top:1px solid var(--trait)}
+.onglets{display:flex;gap:24px;overflow-x:auto;scrollbar-width:none;flex:1}.onglets::-webkit-scrollbar{display:none}.onglets button{flex:none;min-height:52px;color:var(--gris);font-size:16px;border-top:2px solid transparent;margin-top:-1px;transition:color .2s,border-color .3s}.onglets [aria-pressed=true]{color:#fff;border-color:var(--bleu)}
+.pas{display:none;gap:8px}.pas button{width:44px;height:44px;border:1px solid #4a5163;border-radius:50%;display:grid;place-items:center}.pas svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2}@media(min-width:960px){.pas{display:flex}}
+.fonctions{display:grid;gap:22px 40px;margin-top:clamp(44px,5vw,72px)}.fonctions h4{margin-bottom:2px}.fonctions p{font-size:16px;line-height:1.45;color:var(--gris)}
+@media(min-width:620px){.fonctions{grid-template-columns:1fr 1fr}}@media(min-width:1000px){.fonctions{grid-template-columns:repeat(4,1fr);gap:36px 40px}}
+.sous{font-size:clamp(23px,2.3vw,28px);letter-spacing:-.015em;margin:clamp(52px,6vw,84px) 0 28px}
+.trajet::before{content:"";position:absolute;left:calc(clamp(116px,30vw,190px)/2 - 1px);top:60px;bottom:60px;width:2px;background:linear-gradient(transparent,#fff) 0 -120px/2px 110px no-repeat,#39415a;animation:courant 3.4s linear infinite}
+.trajet .plaque{position:relative;z-index:1}
+@media(min-width:960px){.trajet{grid-template-columns:repeat(3,1fr);gap:40px}.trajet li{grid-template-columns:1fr;align-content:start;gap:22px}.trajet .plaque{max-width:230px}
+.trajet::before{left:115px;right:calc(33.3% - 141px);top:68px;bottom:auto;width:auto;height:2px;background:linear-gradient(90deg,transparent,#fff) -160px 0/150px 2px no-repeat,#39415a;animation-name:courant-h}}
+@keyframes courant-h{to{background-position:calc(100% + 160px) 0,0 0}}
+.techs{display:flex;flex-wrap:wrap;gap:8px}.techs li{border:1px solid #39415a;border-radius:6px;padding:4px 11px;font-size:15px}
+#loupe{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#000;color:#fff}#loupe::backdrop{background:#000}
+#loupe .haut{display:flex;align-items:center;justify-content:space-between;height:60px;padding:0 var(--marge)}#loupe .haut button{min-height:44px;font-weight:560}
+#loupe .vue{height:calc(100dvh - 60px);overflow:auto;display:flex}#loupe img{flex:none;height:max(min(78dvh,900px),min(calc(100dvh - 60px),54vw));width:auto;max-width:none;margin:auto}
+@media(hover:hover){.ecran:hover{border-color:var(--arc)}.onglets button:hover{color:#fff}.pas button:hover{background:#fff;color:#000}}
+</style>
+<section id="projets" class="bande">
+  <div class="tete" style="margin-bottom:0"><h2>Mes projets informatiques</h2><p>Cinq projets, du logiciel de gestion au réseau local. Les démonstrations de cette page fonctionnent vraiment : touchez, essayez, coupez un câble.</p></div>
+
+  <article id="airobi" class="projet">
+    <div class="tete">
+      <h3>AIROBI ERP</h3>
+      <div><p>Mon projet phare : une plateforme SaaS de gestion d'entreprise développée avec Django et PostgreSQL. Ventes, stock, caisse, factures et crédits clients au même endroit, en francs congolais et en dollars.</p>
+      <a class="btn" href="https://pyairobi.pages.dev" target="_blank" rel="noopener">Visiter pyairobi.pages.dev</a></div>
+    </div>
+    <div class="large"><div id="rail" tabindex="0" role="region" aria-label="Écrans d'AIROBI ERP"></div></div>
+    <div class="pilote"><div class="onglets" id="onglets" role="group" aria-label="Choisir un écran"></div>
+      <div class="pas"><button type="button" id="ecran-avant" aria-label="Écran précédent"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" id="ecran-apres" aria-label="Écran suivant"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div></div>
+    <p class="note">Captures réelles de l'application, avec des données de test. Touchez un écran pour l'agrandir.</p>
+
+    <ul class="fonctions">
+      <li><h4>Gestion des stocks</h4><p>Cartons et pièces, inventaires, ajustements, seuils d'alerte.</p></li>
+      <li><h4>Gestion des ventes</h4><p>Au détail ou en gros, avec remise et lecture de code-barres.</p></li>
+      <li><h4>Gestion de caisse</h4><p>Ouverture, encaissements, opérations de change, clôture vérifiée.</p></li>
+      <li><h4>Facturation</h4><p>Factures numérotées, mises en attente, encaissées puis imprimées.</p></li>
+      <li><h4>Gestion des dépenses</h4><p>Chaque sortie d'argent est rattachée à la caisse du jour.</p></li>
+      <li><h4>Crédits clients</h4><p>Les dettes de chaque client, suivies au lieu d'être notées dans un cahier.</p></li>
+      <li><h4>Multi-magasins</h4><p>Chaque magasin a son stock et ses prix, avec des transferts entre eux.</p></li>
+      <li><h4>Rapports commerciaux</h4><p>Ventes, stocks, clients et finances, au taux du jour.</p></li>
+    </ul>
+
+    <h4 class="sous">Architecture : le trajet d'une vente</h4>
+    <ol class="pile trajet">
+      <li data-motif="fenetre"><div><h4>Le navigateur</h4><p class="techno">HTML, CSS, JavaScript</p><p class="gris">La caisse enregistre la vente, même sans connexion, puis l'envoie au retour du réseau.</p></div></li>
+      <li data-motif="code"><div><h4>Le serveur</h4><p class="techno">Python, Django</p><p class="gris">Compte, rôle et permissions sont contrôlés à chaque requête, puis les règles de gestion s'appliquent.</p></div></li>
+      <li data-motif="table"><div><h4>La base</h4><p class="techno">PostgreSQL</p><p class="gris">Facture, mouvement de stock et journal d'audit sont écrits dans l'espace réservé à l'entreprise.</p></div></li>
+    </ol>
+  </article>
+<style>
+#galerie{display:grid;gap:clamp(64px,8vw,112px)}.vitrine{display:grid;gap:34px}
+.scene{position:relative;padding-bottom:19%}
+.fenetre{border:1px solid #39415a;border-radius:clamp(8px,1vw,14px);overflow:hidden;background:#10131b}
+.adresse{display:flex;align-items:center;gap:10px;height:clamp(30px,3.4vw,42px);padding:0 14px;font-size:14px;color:var(--gris);border-bottom:1px solid #39415a;white-space:nowrap}.adresse i{width:9px;height:9px;border-radius:50%;background:#39415a}.adresse i:nth-child(3){margin-right:10px}
+.scene .fenetre img{width:100%;height:auto;aspect-ratio:1424/890;object-fit:cover;object-position:top;cursor:zoom-in}.scene button{display:block;width:100%}
+.mobile{position:absolute;right:-2%;bottom:0;width:26%;border:clamp(3px,.45vw,6px) solid #000;outline:1px solid #596074;border-radius:clamp(14px,2.2vw,30px);overflow:hidden;background:#000;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}.mobile img{width:100%;height:auto}.mobile.absent{transform:translateY(8%);opacity:0;pointer-events:none}
+.fiche{display:grid;gap:16px;align-content:start}.fiche h4{font-size:24px;letter-spacing:-.012em}.fiche .btn{justify-self:start}
+.choix{display:flex;flex-wrap:wrap;gap:8px}.choix button{min-height:44px;padding:0 16px;border:1px solid #4a5163;border-radius:99px;font-size:15.5px;transition:background .2s,color .2s,border-color .2s}.choix [aria-pressed=true]{background:#fff;border-color:#fff;color:#000}
+.libre{display:grid;gap:24px;margin-top:clamp(48px,6vw,84px)}.libre .fenetre{height:clamp(150px,22vw,270px);display:flex;flex-direction:column}.libre .adresse{height:clamp(44px,4.6vw,58px);font-size:clamp(17px,2vw,24px);color:#fff;border:0;border-bottom:1px solid #39415a}.libre .adresse b{font-weight:480}.libre .adresse b::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--bleu);margin-left:3px;vertical-align:-.16em;animation:curseur 1.1s steps(1) infinite}@keyframes curseur{50%{opacity:0}}
+.libre .fenetre div:last-child{flex:1;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#1a1f2b calc(12.5% - 1px) 12.5%)}
+@media(min-width:960px){.vitrine{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:56px}.scene{padding-bottom:9%}.mobile{right:-3%;width:26%}.libre{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}}
+@media(hover:hover){.choix button:hover{border-color:#fff}}
+</style>
+  <article id="sites" class="projet">
+    <div class="tete"><h3>Création de sites web</h3><p>Des sites professionnels, rapides et pensés d'abord pour le téléphone : c'est là que vos clients vous cherchent.</p></div>
+    <div id="galerie"></div>
+    <div class="libre">
+      <div class="fenetre" aria-hidden="true"><div class="adresse"><b id="domaine">votre-boutique.cd</b></div><div></div></div>
+      <div class="fiche"><h4>La prochaine réalisation peut être la vôtre</h4><p class="gris">Cette galerie accueillera chaque nouveau site : captures, objectif, technologies et lien pour le visiter.</p><a class="btn" href="#contact" data-besoin="Création d'un site web">Parler de mon site</a></div>
+    </div>
+  </article>
+<style>
+.duo{display:grid;gap:18px}
+.code{border:1px solid var(--trait);border-radius:10px;background:var(--plan);padding:18px 0;font:13px/1.85 var(--mono);letter-spacing:-.2px;overflow-x:auto}.code div{padding:0 13px;min-height:1.85em;white-space:pre;width:max-content;min-width:100%;border-left:2px solid transparent;transition:background .25s,border-color .25s}.code .vif{background:#16235e;border-color:var(--arc)}.code i{font-style:normal;color:var(--arc)}
+.bot{border:1px solid var(--trait);border-radius:16px;background:var(--plan);display:flex;flex-direction:column;overflow:hidden}.bot header{padding:14px 18px;border-bottom:1px solid var(--trait);line-height:1.3}.bot header b{font-weight:560;display:block}
+.fil{height:300px;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;overflow:hidden}
+.bulle{max-width:84%;padding:9px 14px;border-radius:16px 16px 16px 4px;background:#1c212d;white-space:pre-line;font-size:16px;line-height:1.45;align-self:flex-start;animation:pose .35s cubic-bezier(.2,.8,.2,1)}.bulle.moi{align-self:flex-end;background:var(--bleu);border-radius:16px 16px 4px 16px}@keyframes pose{from{transform:translateY(10px);opacity:0}}
+.bulle.ecrit{display:flex;gap:5px;padding:15px 16px}.bulle.ecrit i{width:7px;height:7px;border-radius:50%;background:var(--gris);animation:bat 1s infinite}.bulle.ecrit i:nth-child(2){animation-delay:.15s}.bulle.ecrit i:nth-child(3){animation-delay:.3s}@keyframes bat{30%{transform:translateY(-4px);background:#fff}}
+.fichier{display:flex;align-items:center;gap:10px;margin-top:6px;font-weight:560}.fichier svg{width:22px;height:26px;flex:none;fill:none;stroke:var(--arc);stroke-width:1.6}
+.touches{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-top:1px solid var(--trait)}.touches button{min-height:46px;border-radius:9px;background:#1c212d;font-weight:560;font-size:16px;transition:background .2s}.touches [aria-pressed=true]{background:#fff;color:#000}
+.trois{display:grid;gap:18px;margin-top:34px}.trois p{color:var(--gris);font-size:16px;line-height:1.45}
+@media(min-width:700px){.trois{grid-template-columns:repeat(3,1fr);gap:36px}}
+@media(min-width:960px){.duo{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px}.code{font-size:17px;letter-spacing:0;display:flex;flex-direction:column;justify-content:center}.code div{padding:0 26px}}
+@media(hover:hover){.touches button:not([aria-pressed=true]):hover{background:#2b3345}}
+</style>
+  <article id="automatisation" class="projet">
+    <div class="tete"><h3>Automatisation Python</h3><p>Bots Telegram, tâches répétitives, services reliés entre eux : le script travaille, la réponse arrive sur le téléphone.</p></div>
+    <div class="duo">
+      <div class="code" id="code" aria-label="Code Python de la commande choisie"></div>
+      <div class="bot"><header><b>Bot de démonstration</b><span class="note">Extrait simplifié, données d'exemple</span></header>
+        <div class="fil" id="fil" role="log" aria-label="Conversation avec le bot"></div>
+        <div class="touches" id="touches" role="group" aria-label="Commandes du bot"><button type="button" data-c="stock">/stock</button><button type="button" data-c="ventes">/ventes</button><button type="button" data-c="rapport">/rapport</button></div></div>
+    </div>
+    <div class="trois"><div><h4>Bots Telegram</h4><p>Commandes, boutons et notifications dans une application que tout le monde a déjà.</p></div><div><h4>Tâches automatisées</h4><p>Rapports, calculs et envois réguliers, faits à l'heure sans y penser.</p></div><div><h4>Intégrations</h4><p>Une base de données, un fichier Excel ou une API reliés par le même script.</p></div></div>
+  </article>
+<style>
+.labo{display:grid;gap:40px}
+#topo{width:100%;max-width:640px;margin:16px auto 0;height:auto;overflow:visible;font-weight:480}
+#topo .cable{stroke:#5a6580;stroke-width:1.5;transition:stroke .3s,opacity .3s}#topo .flux{stroke:#fff;stroke-width:1.8;stroke-dasharray:9 71;animation:flux 1.6s linear infinite}@keyframes flux{to{stroke-dashoffset:-80}}
+#topo .prise{stroke:transparent;stroke-width:20;cursor:pointer}#topo .lien:focus{outline:none}#topo .lien:focus-visible .cable{stroke:var(--arc);stroke-width:4}
+#topo .coupe .cable{stroke-dasharray:3 6;opacity:.55}#topo .coupe .flux{display:none}
+#topo .noeud circle{fill:#10131b;stroke:#fff;stroke-width:1.5;transition:stroke .3s,fill .3s}#topo .noeud path{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}#topo text{fill:#fff;font-size:13px;text-anchor:middle;paint-order:stroke;stroke:#000;stroke-width:5px;stroke-linejoin:round}
+#topo .noeud:first-child circle{fill:var(--bleu);stroke:var(--bleu)}#topo .seul{opacity:.38}
+.dit{min-height:5.2em}.etat{font-weight:560}
+.ip{display:grid;gap:16px;border-top:1px solid var(--trait);padding-top:24px}
+.champ{display:grid;gap:6px}.champ label,.champ .legende{font-size:15px;color:var(--gris)}
+input[type=text],input[type=email],select,textarea{width:100%;min-height:50px;padding:11px 14px;font-size:17px;background:#0f1219;border:1px solid #4a5163;border-radius:9px;color:#fff;transition:border-color .2s}
+input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px;background:linear-gradient(#4a5163,#4a5163) center/100% 2px no-repeat;cursor:pointer;margin:0}input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:7px solid var(--bleu)}input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#fff;border:7px solid var(--bleu)}
+.saisie{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:20px;align-items:end}
+#bits{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}#bits div{display:grid;grid-template-columns:repeat(8,1fr);gap:2px}#bits i{height:26px;border-radius:2px;background:#2a3040;transition:background .25s}#bits .r{background:var(--bleu)}
+.resultats{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;font-variant-numeric:tabular-nums}.resultats dt{font-size:14px;color:var(--gris)}.resultats dd{font-weight:560;font-size:clamp(16px,1.5vw,19px)}
+@media(min-width:700px){#topo text{font-size:9.5px;stroke-width:4px}}
+@media(min-width:960px){.labo{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:64px;align-items:start}#topo text{font-size:10px;stroke-width:4px}#topo{max-width:none}.resultats{grid-template-columns:repeat(3,1fr)}}
+@media(hover:hover){#topo .lien:hover .cable{stroke:#fff}input[type=text]:hover,select:hover,textarea:hover{border-color:#8a93a8}}
+</style>
+  <article id="reseaux" class="projet">
+    <div class="tete"><h3>Réseaux informatiques</h3><p>Topologies, TCP/IP, plans d'adressage, équipements : je travaille aussi sur l'infrastructure qui porte les logiciels. Coupez un câble pour voir quelle forme de réseau résiste.</p></div>
+    <div class="labo">
+      <div>
+        <div class="choix" id="formes" role="group" aria-label="Topologie du réseau"></div>
+        <svg id="topo" viewBox="0 0 360 318" role="group" aria-label="Schéma du réseau. Chaque câble peut être coupé ou réparé."><g id="cables"></g><g id="noeuds"></g></svg>
+      </div>
+      <div style="display:grid;gap:22px">
+        <div><p class="dit" id="topo-dit"></p><p class="etat" id="topo-etat" aria-live="polite"></p></div>
+        <div class="ip">
+          <h4>Calculateur d'adressage IP</h4>
+          <div class="saisie"><div class="champ"><label for="ip">Adresse IPv4</label><input type="text" id="ip" value="192.168.10.24" inputmode="decimal" autocomplete="off" spellcheck="false"></div>
+          <div class="champ"><label for="prefixe">Préfixe <b id="prefixe-dit" style="color:#fff">/26</b></label><input type="range" id="prefixe" min="8" max="30" value="26"></div></div>
+          <div id="bits" aria-hidden="true"></div>
+          <p class="note" id="bits-dit"></p>
+          <dl class="resultats" id="resultats" aria-live="polite"></dl>
+        </div>
+      </div>
+    </div>
+  </article>
+<style>
+.salle{position:relative}
+#cours{width:100%;height:clamp(280px,44vh,430px);touch-action:pan-y}
+.alertes{display:grid;gap:8px;margin:14px var(--marge) 0;height:121px;align-content:start;overflow:hidden}
+.alerte{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;background:#1c212d;border-radius:14px;padding:11px 15px;font-size:15.5px;line-height:1.35;animation:pose .45s cubic-bezier(.2,.8,.2,1)}.alerte svg{width:34px;height:34px;border-radius:50%;background:var(--bleu);fill:#fff}.alerte time{font-size:14px;color:var(--gris)}.alerte:nth-child(2){opacity:.6}.alerte:nth-child(3){opacity:.3}
+.reglage{display:grid;gap:4px;max-width:520px;margin-top:8px}
+@media(min-width:960px){.alertes{position:absolute;right:var(--bord);top:34px;width:min(370px,27vw);margin:0;height:220px}.sallebas{display:flex;justify-content:space-between;gap:64px;align-items:end;margin-top:12px}.reglage{flex:1}}
+</style>
+  <article id="marches" class="projet">
+    <div class="tete"><h3>Financial Market Monitoring</h3><div><p>Mon projet Python de surveillance des marchés financiers, avec des notifications automatiques sur Telegram. En voici le principe : déplacez le seuil, et l'alerte part au moment où la courbe le traverse.</p><a class="btn vide" data-depot="telegram-trading-bot" target="_blank" rel="noopener">Voir le code du bot</a></div></div>
+    <div class="salle large"><canvas id="cours" role="img" aria-label="Courbe d'un cours simulé et son seuil d'alerte"></canvas><div class="alertes" id="alertes" aria-hidden="true"></div></div>
+    <div class="sallebas"><div class="reglage"><label for="seuil">Seuil d'alerte : <b id="seuil-dit">100,0</b></label><input type="range" id="seuil" min="94" max="106" step="0.5" value="100"></div><p class="note">Cours simulé pour la démonstration.</p></div>
+  </article>
+</section>
+<style>
+#entrepreneuriat{margin-top:clamp(96px,12vw,180px)}
+.bleu{background:var(--bleu);padding:clamp(64px,8vw,120px) var(--marge) clamp(72px,9vw,130px)}.bleu>*{max-width:1240px;margin-inline:auto}
+.bleu .tete p,.bleu .clair{color:#e6ebff}.bleu .note{color:#dbe2ff}
+.eau{display:grid;gap:28px;padding-top:clamp(56px,7vw,100px)}
+.eau>div{display:grid;gap:18px;align-content:center;justify-items:start}.eau .clair{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
+.stade{justify-self:start;line-height:1.6;border:1.5px solid currentColor;border-radius:99px;padding:5px 14px;font-size:15px;font-weight:560}
+#bouteilles{width:100%;height:auto;max-width:560px;justify-self:center}#bouteilles .vague{animation:vague 4.5s linear infinite}@keyframes vague{to{transform:translateX(-120px)}}#bouteilles .bulles circle{animation:monte 4s ease-in infinite}@keyframes monte{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-190px);opacity:0}}
+.etat-projet{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.btn.blanc{background:#fff;border-color:#fff;color:#000}
+.proto{display:grid;margin-top:clamp(40px,5vw,72px);border-radius:18px;overflow:hidden}
+.client{background:#fff;color:#000;padding:clamp(22px,3vw,40px);display:grid;gap:20px;align-content:start}.client h4,.maison h4{font-size:24px;letter-spacing:-.012em}
+.client .champ label,.client .legende{color:#4b5265}.client .choix button{border-color:#aeb6c8}.client .choix [aria-pressed=true]{background:#000;border-color:#000;color:#fff}.client .choix button:disabled{color:#8a91a3;border-style:dashed;cursor:default}
+.client select{background:#f0f2f8;border-color:#aeb6c8;color:#000}
+.compteur{display:flex;align-items:center;gap:16px}.compteur button{width:52px;height:52px;border-radius:50%;background:#000;color:#fff;font-size:26px;line-height:1;transition:background .2s}.compteur output{font-size:52px;line-height:1;font-weight:560;font-stretch:112%;min-width:1.4em;text-align:center;font-variant-numeric:tabular-nums}
+.total{border-top:1px solid #d5dae6;padding-top:18px;font-weight:560;font-size:19px;line-height:1.35}.client .btn{width:100%}.client .btn:disabled{background:#d5dae6;border-color:#d5dae6;color:#5b6274;cursor:default}.client .note{color:#4b5265}
+.maison{background:#000;padding:clamp(22px,3vw,40px);display:grid;gap:22px;align-content:start}
+#route{width:100%;height:auto;overflow:visible}#route .voie{fill:none;stroke:#39415a;stroke-width:3}#route .faite{fill:none;stroke:var(--arc);stroke-width:3}#route text{fill:#fff;font-size:24px}@media(min-width:760px){#route text{font-size:16px}}
+.etapes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;font-size:15px}.etapes li{border-top:3px solid #39415a;padding-top:8px;color:var(--gris);transition:color .3s,border-color .3s}.etapes .fait{border-color:var(--bleu);color:#fff}
+.chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.chiffres dt{font-size:14px;line-height:1.3;color:var(--gris)}.chiffres dd{font-size:clamp(24px,2.8vw,36px);line-height:1.15;font-weight:560;font-variant-numeric:tabular-nums}
+.histoire{display:grid;font-size:16px;min-height:150px;align-content:start}.histoire li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;padding:11px 0;border-top:1px solid var(--trait)}.histoire span{color:var(--gris)}
+.compare{margin-top:clamp(56px,7vw,96px)}.compare h4{font-size:clamp(23px,2.3vw,28px);letter-spacing:-.015em;margin-bottom:22px}
+.compare li{display:grid;gap:4px 14px;padding:18px 0;border-top:1px solid #6f89ff}.compare b{font-weight:560;font-size:19px}.compare svg{display:block;width:70px;height:22px;fill:none;stroke:#fff;stroke-width:2}.compare span{color:#dbe2ff}.compare strong{font-weight:560}
+.couvre{font-size:clamp(23px,2.3vw,28px);letter-spacing:-.015em;margin-top:clamp(52px,6vw,84px)}.prevu{display:grid;gap:30px;margin-top:clamp(52px,6vw,84px)}.couvre+.prevu{margin-top:24px}.prevu h4{margin-bottom:8px}.prevu li{padding:7px 0;border-top:1px solid #4d6bff;color:#eef1ff}
+@media(min-width:760px){.prevu{grid-template-columns:repeat(3,1fr);gap:40px}.compare li{grid-template-columns:minmax(0,2fr) minmax(0,4fr) 84px minmax(0,4fr);align-items:center;gap:20px}.compare svg{width:84px;height:26px}}
+@media(min-width:960px){.eau{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px}.proto{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+@media(hover:hover){.btn.blanc:hover{background:#000;border-color:#000;color:#fff}.client .choix button:hover{border-color:#000}.compteur button:hover{background:var(--bleu)}.client .btn:not(:disabled):hover{background:#000;border-color:#000;color:#fff}}
+</style>
+<section id="entrepreneuriat">
+  <div class="bleu">
+    <div class="tete" style="margin-bottom:0"><h2>Entrepreneuriat &amp; Business</h2><p>Je développe aussi mes propres projets d'entreprise. En voici deux, montrés tels qu'ils sont aujourd'hui : le premier est en développement, le second est encore un concept. Chacun a son prototype à essayer.</p></div>
+    <article id="eau">
+      <div class="eau">
+        <div><h3>AIROBI Distribution d'eau</h3><p class="clair">Livrer de l'eau en bonbonnes, surtout en format 20 L, au détail comme en gros. Le client commande en ligne, le dépôt prépare, le livreur suit sa tournée et chacun sait où en est la livraison.</p><p class="clair">Une première version tourne en développement, avec Django et PostgreSQL : un espace pour le client, le gérant, le livreur et le patron.</p><div class="etat-projet"><p class="stade">En développement</p><a class="btn blanc" data-depot="airobi-water" target="_blank" rel="noopener">Voir le code</a></div></div>
+        <svg id="bouteilles" viewBox="0 0 560 450" role="img" aria-label="Trois bonbonnes d'eau de 20 litres">
+          <defs>
+            <path id="corps" d="M106 40V62C104 92 30 96 30 150V196q9 8 0 16V328q9 8 0 16V396Q30 420 54 420H206Q230 420 230 396V344q-9-8 0-16V212q-9-8 0-16V150C230 96 156 92 154 62V40z"/>
+            <clipPath id="dedans"><use href="#corps"/></clipPath>
+            <linearGradient id="onde"><stop offset="0" stop-color="#dfe7ff"/><stop offset=".45" stop-color="#9db5ff"/><stop offset="1" stop-color="#5f80ff"/></linearGradient>
+            <g id="bonbonne">
+              <use href="#corps" fill="#fff" fill-opacity=".18"/>
+              <g clip-path="url(#dedans)"><path class="vague" d="M20 118q30-13 60 0t60 0 60 0 60 0 60 0 60 0V430H20z" fill="url(#onde)"/><g class="bulles" fill="#fff"><circle cx="80" cy="400" r="4"/><circle cx="150" cy="410" r="6" style="animation-delay:1.3s"/><circle cx="196" cy="396" r="3.5" style="animation-delay:2.5s"/></g></g>
+              <path d="M50 160q-5 110 0 236" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="8" stroke-linecap="round"/>
+              <path d="M30 226q100 18 200 0V314q-100 18-200 0z" fill="#fff"/><text x="130" y="298" text-anchor="middle" fill="#1f45ff" font-size="58" font-weight="640">20 L</text>
+              <use href="#corps" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M97 14h66q5 0 5 5v18q0 5-5 5H97q-5 0-5-5V19q0-5 5-5zM108 14v28M130 14v28M152 14v28" fill="#fff" stroke="#1f45ff" stroke-width="1.5"/>
+            </g>
+          </defs>
+          <ellipse cx="280" cy="428" rx="262" ry="16" fill="#0a1f8a" fill-opacity=".55"/>
+          <use href="#bonbonne" transform="translate(6 78) scale(.82)" opacity=".5"/><use href="#bonbonne" transform="translate(342 78) scale(.82)" opacity=".5"/><use href="#bonbonne" transform="translate(150 2)"/>
+        </svg>
+      </div>
+
+      <div class="proto">
+        <form class="client" id="commande-eau">
+          <h4>Le client commande</h4>
+          <div class="champ"><span class="legende">Format</span><div class="choix"><button type="button" aria-pressed="true">Bonbonne 20 L</button><button type="button" disabled>Autres formats, plus tard</button></div></div>
+          <div class="champ"><span class="legende">Type d'achat</span><div class="choix" id="achat" role="group" aria-label="Type d'achat"><button type="button" data-lot="1" aria-pressed="true">Au détail</button><button type="button" data-lot="10" aria-pressed="false">En gros, par 10</button></div></div>
+          <div class="compteur"><button type="button" id="moins" aria-label="Retirer">−</button><output id="quantite" aria-live="polite">4</output><button type="button" id="plus" aria-label="Ajouter">+</button></div>
+          <div class="champ"><label for="commune">Commune de livraison</label><select id="commune"><option>Annexe</option><option>Kamalondo</option><option selected>Kampemba</option><option>Katuba</option><option>Kenya</option><option>Lubumbashi</option><option>Ruashi</option></select></div>
+          <div class="champ"><span class="legende">Paiement</span><div class="choix" id="paie-eau" role="group" aria-label="Paiement"><button type="button" aria-pressed="true">À la livraison</button><button type="button" aria-pressed="false">Mobile Money</button></div></div>
+          <p class="total" id="total-eau"></p>
+          <button class="btn" type="submit" id="valider-eau">Valider la commande</button>
+          <p class="note">Prototype avec des données d'exemple : rien n'est envoyé ni payé.</p>
+        </form>
+        <div class="maison">
+          <h4>Le dépôt suit tout, en même temps</h4>
+          <svg id="route" viewBox="0 0 520 118" aria-hidden="true"><path class="voie" id="voie" d="M24 82H150C200 82 190 34 240 34H320C370 34 360 82 410 82H496"/><path class="faite" id="faite" d="M24 82H150C200 82 190 34 240 34H320C370 34 360 82 410 82H496"/><circle cx="24" cy="82" r="8" fill="#fff"/><circle cx="496" cy="82" r="8" fill="#1f45ff" stroke="#fff" stroke-width="2.5"/><text x="14" y="114">Dépôt</text><text x="506" y="114" text-anchor="end" id="route-fin">Kampemba</text><g id="camion"><path d="M-26-24H6V-4H-26zM6-18H17L25-10V-4H6z" fill="#fff"/><circle cx="-16" cy="-2" r="5.5" fill="#000" stroke="#fff" stroke-width="2.5"/><circle cx="14" cy="-2" r="5.5" fill="#000" stroke="#fff" stroke-width="2.5"/><path d="M-21-20v11M-14-20v11M-7-20v11M0-20v11" stroke="#1f45ff" stroke-width="4.5"/></g></svg>
+          <ol class="etapes" id="etapes-eau" aria-live="polite"><li>Reçue</li><li>Préparée</li><li>En route</li><li>Livrée</li></ol>
+          <dl class="chiffres"><div><dt>Stock du dépôt</dt><dd id="e-stock">110</dd></div><div><dt>Commandes du jour</dt><dd id="e-cmd">1</dd></div><div><dt>Litres livrés</dt><dd id="e-litres">200</dd></div></dl>
+          <div><p class="note">Historique des commandes</p><ul class="histoire" id="histoire"></ul></div>
+        </div>
+      </div>
+
+      <div class="compare">
+        <h4>Ce que le numérique change</h4>
+        <ul id="compare">
+          <li><b>Commander</b><span>Un appel, un bout de papier, parfois un oubli.</span><strong>Une commande en ligne, enregistrée aussitôt.</strong></li>
+          <li><b>Préparer</b><span>On recompte les bonbonnes à la main.</span><strong>Le stock baisse à chaque commande validée.</strong></li>
+          <li><b>Livrer</b><span>Le client attend sans savoir quand.</span><strong>Le livreur a sa tournée, le client suit l'avancement.</strong></li>
+          <li><b>Encaisser</b><span>On cherche le soir qui a payé et qui doit encore.</span><strong>Chaque paiement est lié à sa commande.</strong></li>
+        </ul>
+      </div>
+      <h4 class="couvre">Fonctionnalités prévues, en cours de développement</h4>
+      <div class="prevu">
+        <div><h4>Côté client</h4><ul><li>Catalogue des bonbonnes</li><li>Commandes en ligne</li><li>Commandes en gros et au détail</li><li>Suivi des livraisons</li><li>Historique des commandes</li></ul></div>
+        <div><h4>Côté gestion</h4><ul><li>Gestion des clients</li><li>Gestion des commandes</li><li>Gestion des stocks</li><li>Gestion des paiements</li><li>Tableau de bord commercial</li></ul></div>
+        <div><h4>Côté livraison</h4><ul><li>Organisation des livraisons</li><li>Gestion des livreurs</li></ul></div>
+      </div>
+    </article>
+  </div>
+<style>
+#order{padding-bottom:0}
+#order .stade{font-size:15px;line-height:1.6;color:#fff}.cotes{display:grid;gap:20px}.bascule{justify-self:center}.bascule em{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:11px;background:var(--bleu);color:#fff;font-size:14px;font-weight:600;margin-left:6px}.bascule em[hidden]{display:none}
+.tel{background:#fff;color:#000;border-radius:34px;padding:22px 18px 20px;width:100%;max-width:372px;justify-self:center;outline:1px solid #596074;outline-offset:7px;margin-block:8px;display:grid;gap:16px;align-content:start;min-height:560px}
+.tel header{display:flex;justify-content:space-between;align-items:baseline}.tel header b{font-weight:620;font-stretch:110%;font-size:19px}.tel .note{color:#4b5265}
+#produits{display:grid;grid-template-columns:1fr 1fr;gap:10px}#produits li{background:#eef1f9;border-radius:14px;padding:12px;display:grid;gap:2px}#produits svg{width:52px;height:52px;justify-self:center;fill:none;stroke:#000;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}#produits .plein{fill:var(--bleu);stroke:var(--bleu)}#produits b{font-weight:560;font-size:16px;line-height:1.25}#produits span{font-size:15px;color:#4b5265}
+.qte{display:flex;align-items:center;justify-content:space-between;margin-top:6px}.qte button{width:44px;height:44px;border-radius:50%;background:#fff;font-size:21px;line-height:1;transition:background .2s,color .2s}.qte output{font-weight:600;font-variant-numeric:tabular-nums}
+.tel .choix button{border-color:#aeb6c8;font-size:15px;padding:0 13px}.tel .choix [aria-pressed=true]{background:#000;color:#fff;border-color:#000}.tel .btn{width:100%}.tel .btn:disabled{background:#d5dae6;border-color:#d5dae6;color:#5b6274;cursor:default}
+.somme{display:flex;justify-content:space-between;font-size:19px;font-weight:600;border-top:1px solid #d5dae6;padding-top:14px}
+.suivi{display:grid;gap:0;margin:6px 0}.suivi li{position:relative;padding:0 0 26px 34px;color:#6a7184;line-height:1.3}.suivi li::before{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;border:2.5px solid #c3cad9;z-index:1}.suivi li:not(:last-child)::after{content:"";position:absolute;left:11.5px;top:12px;bottom:-4px;width:2px;background:#d5dae6}.suivi .fait{color:#000;font-weight:560}.suivi .fait::before{background:var(--bleu);border-color:var(--bleu)}.suivi .fait+.fait::before{background:var(--bleu)}
+.admin{border:1px solid var(--trait);border-radius:16px;background:var(--plan);overflow:hidden;align-self:center;width:100%}.admin header{padding:18px clamp(16px,2vw,26px);border-bottom:1px solid var(--trait)}.admin header b{font-weight:560;font-size:19px}.admin .chiffres{padding:20px clamp(16px,2vw,26px)}
+#commandes{display:grid}#commandes li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:14px clamp(16px,2vw,26px);border-top:1px solid var(--trait);transition:background .6s}#commandes .neuve{background:#16235e}#commandes b{font-weight:560}#commandes span{display:block;font-size:15px;color:var(--gris);line-height:1.4}#commandes button{min-height:44px;padding:0 16px;border-radius:99px;background:#fff;color:#000;font-weight:560;font-size:15.5px;transition:background .2s,color .2s}#commandes i{font-style:normal;color:var(--gris);font-size:15.5px}
+@media(max-width:899px){.cotes:not(.commerce) .admin,.cotes.commerce .tel{display:none}}
+@media(min-width:900px){.cotes{grid-template-columns:372px minmax(60px,1fr) minmax(0,600px);gap:0;align-items:center}.bascule{display:none}.fil-order{height:2px;background:linear-gradient(90deg,transparent,#fff) -160px 0/150px 2px no-repeat,#39415a;margin-left:8px}.fil-order.passe{animation:courant-h .9s linear}}
+.prevu.noir li{border-color:var(--trait);color:#d5d9e3}
+@media(hover:hover){.qte button:hover{background:#000;color:#fff}.tel .btn:not(:disabled):hover{background:#000;border-color:#000;color:#fff}#commandes button:hover{background:var(--bleu);color:#fff}}
+</style>
+  <article id="order" class="bande">
+    <div class="tete"><h3>AIROBI ORDER</h3><div><p>Un concept de plateforme de commandes et de gestion commerciale, à la fois initiative d'entreprise et projet technologique. Le client commande depuis son téléphone, le commerce traite tout depuis un tableau de bord. Passez une commande et suivez-la des deux côtés.</p><p class="stade">Concept, non opérationnel</p></div></div>
+    <div class="cotes" id="cotes">
+      <div class="choix bascule" role="group" aria-label="Côté affiché"><button type="button" id="cote-client" aria-pressed="true">Côté client</button><button type="button" id="cote-commerce" aria-pressed="false">Côté commerce<em id="pastille" hidden></em></button></div>
+      <div class="tel"><header><b>AIROBI ORDER</b><span class="note" id="tel-note">Catalogue</span></header>
+        <div id="tel-choix" style="display:grid;gap:16px"><ul id="produits"></ul>
+          <div class="somme"><span id="panier-n"></span><span id="panier-t"></span></div>
+          <div class="choix" id="paie-order" role="group" aria-label="Paiement"><button type="button" aria-pressed="true">À la livraison</button><button type="button" aria-pressed="false">Mobile Money</button></div>
+          <button type="button" class="btn" id="valider-order">Valider la commande</button></div>
+        <div id="tel-suivi" hidden><p id="suivi-titre" style="font-weight:600;font-size:21px;margin-bottom:18px"></p><ol class="suivi" id="suivi" aria-live="polite"><li>Reçue par le commerce</li><li>En préparation</li><li>En livraison</li><li>Livrée</li></ol><p class="note" id="suivi-note" style="margin-bottom:16px"></p><button type="button" class="btn" id="nouvelle">Passer une autre commande</button></div>
+      </div>
+      <div class="fil-order" id="fil-order" aria-hidden="true"></div>
+      <div class="admin"><header><b>Tableau de bord administrateur</b></header>
+        <dl class="chiffres"><div><dt>Commandes</dt><dd id="o-n"></dd></div><div><dt>À traiter</dt><dd id="o-a"></dd></div><div><dt>Total, en FC</dt><dd id="o-t"></dd></div></dl>
+        <ul id="commandes"></ul></div>
+    </div>
+    <p class="note" style="margin-top:18px">Démonstration du concept : produits, prix et clients d'exemple.</p>
+    <div class="prevu noir">
+      <div><h4>Prévu côté client</h4><ul><li>Interface client</li><li>Catalogue des produits</li><li>Panier d'achat</li><li>Validation des commandes</li></ul></div>
+      <div><h4>Prévu côté commerce</h4><ul><li>Tableau de bord administrateur</li><li>Gestion des commandes</li></ul></div>
+      <div><h4>Prévu entre les deux</h4><ul><li>Gestion des paiements</li><li>Gestion des livraisons</li></ul></div>
+    </div>
+  </article>
+</section>
+<style>
+#liste-services{border-bottom:1px solid var(--trait);margin-top:clamp(8px,2vw,20px)}
+#liste-services a{display:grid;gap:4px 40px;padding:20px 0;border-top:1px solid var(--trait);text-decoration:none;position:relative;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
+#liste-services a::before{content:"";position:absolute;inset:-1px calc(var(--marge)*-1);background:var(--bleu);transform:scaleY(0);transform-origin:bottom;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+#liste-services a>*{position:relative}#liste-services h3{font-size:clamp(23px,2.5vw,31px);line-height:1.15;font-weight:540}#liste-services p{color:var(--gris);line-height:1.45;transition:color .2s}
+#liste-services em{font-style:normal;font-weight:560;color:var(--arc);font-size:16px;transition:color .2s}
+@media(min-width:900px){#liste-services a{grid-template-columns:minmax(0,6fr) minmax(0,5fr) auto;align-items:center;padding:23px 0}}
+@media(hover:hover){#liste-services a:hover::before{transform:none}#liste-services a:hover p,#liste-services a:hover em{color:#fff}}
+</style>
+<section id="services" class="bande">
+  <div class="tete"><h2>Mes services</h2><p>Choisissez ce dont vous avez besoin : le formulaire de contact se prépare tout seul.</p></div>
+  <ul id="liste-services">
+    <li><a href="#contact" data-besoin="Création d'un site web"><h3>Création de sites web professionnels</h3><p>Une vitrine claire et rapide, lisible sur tous les téléphones.</p><em>En parler</em></a></li>
+    <li><a href="#contact" data-besoin="Application web"><h3>Développement d'applications web</h3><p>Un outil accessible depuis un navigateur, avec comptes et permissions.</p><em>En parler</em></a></li>
+    <li><a href="#contact" data-besoin="Logiciel de gestion"><h3>Développement de logiciels de gestion</h3><p>Ventes, stock, caisse, factures : adaptés à votre façon de travailler.</p><em>En parler</em></a></li>
+    <li><a href="#contact" data-besoin="Plateforme de commandes"><h3>Création de plateformes de commandes</h3><p>Catalogue, panier, paiement et suivi des livraisons.</p><em>En parler</em></a></li>
+    <li><a href="#contact" data-besoin="Digitalisation de mon entreprise"><h3>Digitalisation des entreprises</h3><p>Passer du cahier au logiciel, étape par étape, avec votre équipe.</p><em>En parler</em></a></li>
+    <li><a href="#contact" data-besoin="Automatisation avec Python"><h3>Automatisation avec Python</h3><p>Rapports, alertes et tâches répétitives qui se font sans vous.</p><em>En parler</em></a></li>
+    <li><a href="#contact" data-besoin="Base de données"><h3>Conception de bases de données</h3><p>Un modèle propre dès le départ, pour des chiffres fiables ensuite.</p><em>En parler</em></a></li>
+    <li><a href="#contact" data-besoin="Solution informatique pour mon entreprise"><h3>Solutions informatiques pour entreprises</h3><p>Logiciels, réseau local et équipements pensés comme un seul système.</p><em>En parler</em></a></li>
+  </ul>
+</section>
+<style>
+.chemin{position:relative;display:grid;grid-template-columns:74px minmax(0,1fr);gap:0 20px}
+#deroule{position:absolute;left:0;top:0;width:74px;height:100%;max-width:none}
+#pas{grid-column:2;display:grid;gap:38px}#pas b{display:block;font-size:15px;font-weight:560;color:var(--arc);font-variant-numeric:tabular-nums}#pas h3{font-size:24px;line-height:1.2;margin:2px 0 8px}#pas p{color:var(--gris);line-height:1.5}
+@media(min-width:960px){.chemin{display:block;padding-top:210px}#deroule{left:calc(50% - var(--l)/2);width:var(--l);height:200px}#pas{grid-template-columns:repeat(6,1fr);gap:26px}#pas li{border-left:1px solid #39415a;padding:2px 0 0 14px}#pas h3{font-size:20px;font-stretch:100%}#pas p{font-size:16px}}
+</style>
+<section id="processus" class="bande">
+  <div class="tete"><h2>Mon processus de travail</h2><p>Au début, tout est mélangé : c'est normal. Six étapes servent à démêler, puis à construire.</p></div>
+  <div class="chemin"><canvas id="deroule" aria-hidden="true"></canvas>
+    <ol id="pas">
+      <li><b>01</b><h3>Analyse des besoins</h3><p>On décrit ensemble votre activité, vos problèmes et ce qui doit changer.</p></li>
+      <li><b>02</b><h3>Conception</h3><p>Je dessine les écrans et le parcours. Vous validez avant le code.</p></li>
+      <li><b>03</b><h3>Architecture</h3><p>Données, rôles, technologies et hébergement : les fondations.</p></li>
+      <li><b>04</b><h3>Développement</h3><p>Le produit avance par étapes que vous pouvez essayer.</p></li>
+      <li><b>05</b><h3>Tests</h3><p>Chaque fonction est vérifiée, sur téléphone et sur ordinateur.</p></li>
+      <li><b>06</b><h3>Déploiement et maintenance</h3><p>Mise en ligne, prise en main, puis corrections et évolutions.</p></li>
+    </ol></div>
+</section>
+<style>
+#contact{padding-bottom:clamp(80px,9vw,140px)}
+.parler{display:grid;gap:52px}
+#formulaire{display:grid;gap:18px}#formulaire .paire{display:grid;gap:18px}textarea{min-height:128px;resize:vertical;line-height:1.5}
+.apercu{background:var(--plan);border:1px solid var(--trait);border-radius:14px;padding:18px}.apercu .bulle{max-width:100%;align-self:auto;animation:none;margin-top:10px;overflow-wrap:anywhere}
+.envoi{display:flex;flex-wrap:wrap;gap:10px}.envoi .btn{flex:1 1 200px}
+#canaux{align-self:start}#canaux li{display:grid;gap:2px;padding:17px 0;border-top:1px solid var(--trait)}#canaux li:last-child{border-bottom:1px solid var(--trait)}#canaux span{font-size:15px;color:var(--gris)}#canaux a,#canaux b{font-size:clamp(18px,1.6vw,21px);font-weight:560;line-height:1.35;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--bleu);text-decoration-thickness:2px;text-underline-offset:5px;justify-self:start}#canaux a{padding:5px 0 9px}#canaux b{text-decoration:none}
+#canaux .vide{font-weight:480;color:var(--gris);border:1px dashed #596074;border-radius:7px;padding:3px 11px;font-size:16px;margin-top:3px}
+@media(min-width:620px){#formulaire .paire{grid-template-columns:1fr 1fr}}
+@media(min-width:960px){.parler{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:80px}}
+footer{overflow:hidden;padding:0 0 40px}
+.lignes{position:relative;height:89px;background:repeating-linear-gradient(#2f54ff 0 1px,transparent 1px 8px)}.lignes i{position:absolute;left:0;height:2px;width:170px;background:linear-gradient(90deg,transparent,#fff);animation:file 5s linear infinite}@keyframes file{from{transform:translateX(-180px)}to{transform:translateX(100vw)}}
+.nom span{display:inline-block}.nom{font-size:10.4vw;line-height:1;font-weight:640;font-stretch:112%;letter-spacing:-.03em;text-align:center;white-space:nowrap;padding:clamp(30px,4vw,56px) 0 clamp(22px,3vw,40px)}
+.bas{padding:0 var(--bord);display:grid;gap:22px}.bas p{font-size:18px}.bas .devise{font-weight:560}.bas ul{display:flex;flex-wrap:wrap;gap:4px 22px}.bas ul a{color:var(--gris);text-decoration:none;display:inline-block;padding:9px 0;font-size:16px}
+@media(min-width:960px){.bas{grid-template-columns:auto auto 1fr;gap:10px 48px;align-items:baseline}.bas ul{justify-content:flex-end;gap:4px 16px}.bas .note{grid-column:1/-1}}
+@media(hover:hover){#canaux a:hover{color:var(--arc)}.bas ul a:hover{color:#fff}}
+</style>
+<section id="contact" class="bande">
+  <div class="tete"><h2>Parlons de votre projet</h2><p>Une idée, un logiciel à construire, un poste à pourvoir ou un partenariat : écrivez-moi, je vous réponds directement.</p></div>
+  <div class="parler">
+    <form id="formulaire" autocomplete="on">
+      <div class="paire"><div class="champ"><label for="nom">Votre nom</label><input type="text" id="nom" autocomplete="name"></div><div class="champ"><label for="entreprise">Entreprise (facultatif)</label><input type="text" id="entreprise" autocomplete="organization"></div></div>
+      <div class="champ"><label for="besoin">Votre besoin</label><select id="besoin"><option>Création d'un site web</option><option>Application web</option><option>Logiciel de gestion</option><option>Plateforme de commandes</option><option>Digitalisation de mon entreprise</option><option>Automatisation avec Python</option><option>Base de données</option><option>Solution informatique pour mon entreprise</option><option>Recrutement ou stage</option><option>Partenariat</option></select></div>
+      <div class="champ"><label for="message">Votre message</label><textarea id="message" placeholder="Décrivez votre projet en quelques phrases."></textarea></div>
+      <div class="apercu" aria-live="polite"><span class="note">Le message qui partira</span><p class="bulle moi" id="apercu"></p></div>
+      <div class="envoi"><a class="btn" id="par-whatsapp" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><a class="btn vide" id="par-email" hidden>Envoyer par email</a><button type="button" class="btn vide" id="copier">Copier le message</button></div>
+    </form>
+    <ul id="canaux">
+      <li><span>WhatsApp</span><b id="c-whatsapp"></b></li>
+      <li><span>Email</span><b id="c-email"></b></li>
+      <li><span>GitHub</span><b id="c-github"></b></li>
+      <li><span>LinkedIn</span><b id="c-linkedin"></b></li>
+      <li><span>Localisation</span><b>Lubumbashi, RDC</b></li>
+    </ul>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="lignes" aria-hidden="true"><i style="top:16px"></i><i style="top:40px;animation-delay:-2.1s;animation-duration:4s"></i><i style="top:72px;animation-delay:-3.4s;animation-duration:6s"></i></div>
+  <p class="nom"><span>JENOVIC MUTALA</span></p>
+  <div class="bas">
+    <p>Software Developer &amp; Business Technology.</p><p class="devise">« Concevoir. Développer. Entreprendre. »</p>
+    <ul><li><a href="#projets">Projets</a></li><li><a href="#entrepreneuriat">Entrepreneuriat</a></li><li><a href="#services">Services</a></li><li><a href="#contact">Contact</a></li><li><a href="#accueil">Haut de page</a></li></ul>
+    <p class="note">© 2026 Jenovic Mutala, Lubumbashi, République démocratique du Congo</p>
+  </div>
+</footer>
+<dialog id="loupe" aria-labelledby="loupe-nom"><div class="haut"><span id="loupe-nom"></span><button type="button" id="loupe-fermer">Fermer</button></div><div class="vue"><img alt=""></div></dialog>
+<script>
+{
+/* ───── À modifier ici : coordonnées et portrait. La page se met à jour partout. ───── */
+const PROFIL = {
+  whatsapp: '243844426271',   // numéro international, sans + ni espace
+  email: 'jenovicm492@gmail.com',
+  github: 'https://github.com/freezecorleone051-crypto',
+  linkedin: 'https://www.linkedin.com/in/jenovic-mutombo-140b19300/',
+  portrait: 'img/portrait.webp'   // photo détourée, fond transparent ; vide : une silhouette dessinée la remplace
+};
+
+/* ───── Galerie de sites web : pour ajouter une réalisation, ajouter un bloc { … } à cette liste. ───── */
+const SITES = [
+  {
+    nom: 'Airobi, le site vitrine', url: 'https://pyairobi.pages.dev',
+    texte: 'Il présente AIROBI ERP aux commerçants : une caisse à essayer sans créer de compte, une visite guidée des écrans, les tarifs et une foire aux questions.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'Cloudflare Pages'],
+    pages: [
+      { nom: 'Accueil', image: 'img/site-accueil.webp', mobile: 'img/site-accueil-m.webp' },
+      { nom: 'Démo de caisse', image: 'img/site-demo.webp' },
+      { nom: 'Tarifs', image: 'img/site-tarifs.webp', mobile: 'img/site-tarifs-m.webp' }
+    ]
+  }
+];
+
+/* ───── Outils communs ───── */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const TAU = Math.PI * 2, borne = (v, a, b) => Math.max(a, Math.min(b, v)), mele = (a, b, t) => a + (b - a) * t;
+const lisse = (a, b, v) => { const t = borne((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+const hasard = g => () => { g = g + 0x6D2B79F5 | 0; let t = Math.imul(g ^ g >>> 15, 1 | g); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const fr = s => s.replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
+const court = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');   // adresse sans https://
+const nombre = n => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0');
+const svg = (nom, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', nom); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+
+/* Appelle dessine(temps, écart) à chaque image, seulement quand l'élément est à l'écran. */
+function anime(el, dessine) {
+  dessine(performance.now(), 16);                 // premier dessin tout de suite, sans attendre l'animation
+  if (calme) return;
+  let id = 0, avant = 0;
+  const pas = t => { dessine(t, Math.min(50, t - avant)); avant = t; id = requestAnimationFrame(pas); };
+  const vue = new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !id) { avant = performance.now(); id = requestAnimationFrame(pas); }
+    else if (!e.isIntersecting && id) { cancelAnimationFrame(id); id = 0; }
+  });
+  vue.observe(el);
+}
+/* Met un canvas à la taille de son cadre et renvoie son contexte. */
+function ajuste(cv, l, h) {
+  const d = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(l * d); cv.height = Math.round(h * d);
+  const c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0); return c;
+}
+
+/* Largeur réelle de la page, barre de défilement déduite : sert aux éléments plein cadre. */
+const largeur = () => document.documentElement.style.setProperty('--l', document.documentElement.clientWidth + 'px');
+largeur(); addEventListener('resize', largeur);
+
+/* ───── Navigation ───── */
+{
+  const barre = $('#barre'), menu = $('#menu'), ouvrir = $('#ouvrir');
+  const bascule = o => { menu.hidden = !o; ouvrir.setAttribute('aria-expanded', o); ouvrir.textContent = o ? 'Fermer' : 'Menu'; document.body.style.overflow = o ? 'hidden' : ''; };
+  ouvrir.addEventListener('click', () => bascule(menu.hidden));
+  menu.addEventListener('click', e => e.target.closest('a') && bascule(false));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { bascule(false); ouvrir.focus(); } });
+  matchMedia('(min-width:960px)').addEventListener('change', () => bascule(false));
+  const liens = $$('#barre nav a'), parties = liens.map(a => $(a.hash)).filter(Boolean);
+  const suit = () => {
+    barre.classList.toggle('descendu', scrollY > 8);
+    let ici = null; for (const p of parties) if (p.getBoundingClientRect().top < innerHeight * .4) ici = p.id;
+    if ($('#contact') && $('#contact').getBoundingClientRect().top < innerHeight * .4) ici = null;
+    liens.forEach(a => a.hash === '#' + ici ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  };
+  addEventListener('scroll', suit, { passive: true }); suit();
+  const heure = $('#heure'), dit = () => { const d = new Date(); heure.textContent = d.toLocaleTimeString('fr-FR', { timeZone: 'Africa/Lubumbashi', hour: '2-digit', minute: '2-digit' }); heure.dateTime = d.toISOString(); };
+  dit(); setInterval(dit, 10000);
+}
+/* ───── Accueil : une pelote de fils (l'idée) passe par le portrait et ressort rangée (le système). ───── */
+{
+  const cv = $('#fils'), cadre = $('#portrait'), boite = $('#metier');
+  const A = 84, B = 28, K = A + 2 + B;            // points d'un fil : pelote, portrait, faisceaux
+  let c, L, H, px, pl, N, ecart, fils, X, Y, teinte, gravure, impulsions, photo = null;
+
+  /* Relief d'un buste, sans visage : renvoie la lumière reçue en (x, y), ou -1 hors du buste. */
+  const formes = [[.4, .345, .152, .196, .21, 0], [.4, .425, .118, .158, .2, .006], [.246, .372, .026, .05, .05, -.02], [.554, .372, .026, .05, .05, -.02], [.4, .6, .088, .17, .1, -.05], [.4, 1.085, .44, .405, .27, -.06]];
+  const lumiere = (x, y) => {
+    let haut = -9, nx = 0, ny = 0, nz = 0, qui = -1;
+    formes.forEach(([cx, cy, rx, ry, rz, z0], i) => {
+      const u = (x - cx) / rx, v = (y - cy) / ry, d = 1 - u * u - v * v; if (d <= 0) return;
+      const z = z0 + rz * Math.sqrt(d); if (z <= haut) return;
+      haut = z; qui = i; nx = u / rx; ny = v / ry; nz = Math.sqrt(d) / rz;
+    });
+    if (qui < 0) return -1;
+    const n = Math.hypot(nx, ny, nz); const face = Math.max(0, (-.46 * nx - .3 * ny + .84 * nz) / n), contre = Math.max(0, (.97 * nx + .08 * nz) / n - .6);
+    let l = .16 + .84 * Math.pow(face, 1.35) + 1.5 * contre;
+    if (qui < 1 && y < .232 + .07 * Math.cos((x - .4) * 12)) l = l * .42;                      // cheveux
+    if (qui === 0 && y > .335 && y < .36 && Math.abs(Math.abs(x - .4) - .064) < .034) l *= .5; // regard
+    if (qui > 4) { const o = Math.abs(x - .4) - (y - .655) * .5; if (o < 0) l *= .2; else if (o < .02) l = Math.min(1, l * 1.5); }  // col ouvert
+    return borne(l, 0, 1) * lisse(0, .16, .5 - Math.abs(x - .4) / (pl / H));
+  };
+  const grave = () => {
+    const h = document.createElement('canvas'), g = ajuste(h, pl, H), t = g.createLinearGradient(0, 0, pl, 0);
+    t.addColorStop(0, '#fff'); t.addColorStop(.42, '#fff'); t.addColorStop(.8, '#4a6bff'); t.addColorStop(1, '#3a5cff'); g.fillStyle = t;
+    for (const f of fils) {
+      g.beginPath(); const bas = [];
+      for (let x = 0; x <= pl + 1; x += 2) {
+        const l = lumiere(.4 + (x - pl / 2) / H, f.yo / H), e = l < 0 ? .7 : .7 + l * ecart * .84;
+        g.lineTo(x, f.yo - e / 2); bas.push([x, f.yo + e / 2]);
+      }
+      bas.reverse().forEach(p => g.lineTo(...p)); g.fill();
+    }
+    return h;
+  };
+  /* La photo se pose devant les fils, et ses épaules se fondent dans le noir de chaque côté. */
+  const pose = img => {
+    const hp = H * .955, lp = hp * img.naturalWidth / img.naturalHeight, h = document.createElement('canvas'), g = ajuste(h, lp, H), voile = g.createLinearGradient(0, 0, lp, 0);
+    [[0, 0], [.03, 0], [.2, 1], [.8, 1], [.97, 0], [1, 0]].forEach(([x, a]) => voile.addColorStop(x, `rgba(0,0,0,${a})`));
+    g.imageSmoothingQuality = 'high'; g.drawImage(img, 0, H - hp, lp, hp);
+    g.globalCompositeOperation = 'destination-in'; g.fillStyle = voile; g.fillRect(0, 0, lp, H); h.lp = lp; return h;
+  };
+  const prepare = () => {
+    L = boite.clientWidth; H = boite.clientHeight; if (!L || !H) return; c = ajuste(cv, L, H); px = cadre.offsetLeft; pl = cadre.offsetWidth;
+    N = Math.round(H / (L < 700 ? 7 : 7.6)); N -= N % 5; ecart = H / N; X = new Float32Array(N * K); Y = new Float32Array(N * K);
+    const r = hasard(7), R = Math.min(px * .52, H * .47);
+    fils = Array.from({ length: N }, (_, i) => {
+      const g = i / (N / 5) | 0, k = i % (N / 5) - (N / 5 - 1) / 2;
+      return { yo: (i + .5) * ecart, yg: H * (.5 + (g - 2) * .19) + k * Math.min(ecart * .62, 4.6), ye: H * (.5 + (r() - .5) * .42), a: r() * TAU, tours: (1.1 + r() * 2.1) * (r() < .5 ? -1 : 1), rx: R * (.5 + r() * .62), ry: R * (.4 + r() * .56), p: r() * TAU, w: (.05 + r() * .12) * (r() < .5 ? -1 : 1), s: .6 + r() * .4 };
+    });
+    teinte = c.createLinearGradient(0, 0, L, 0); const a = (px + pl) / L;
+    teinte.addColorStop(0, 'rgba(255,255,255,.34)'); teinte.addColorStop(px / L, 'rgba(255,255,255,.62)'); teinte.addColorStop(a, '#3a5cff'); teinte.addColorStop(1, '#2f54ff');
+    impulsions = Array.from({ length: L < 700 ? 9 : 16 }, () => ({ i: r() * N | 0, q: r() * K, v: 13 + r() * 13 }));
+    gravure = photo ? pose(photo) : PROFIL.portrait ? null : grave();
+  };
+  const place = t => {
+    const s0 = lisse(0, 1, scrollY / (H * 1.6));                      // plus on descend, plus la pelote se démêle
+    fils.forEach((f, i) => {
+      let o = i * K; const a0 = f.a + f.w * t;
+      for (let k = 0; k < A; k++, o++) {
+        const s = k / (A - 1), force = lisse(-.12, .3, s) * (1 - lisse(.5, 1, s)) * (1 - .92 * s0), a = a0 + f.tours * TAU * s;
+        X[o] = mele(-L * .04, px, s) + force * f.rx * Math.cos(a);
+        const y = mele(f.ye, f.yo, lisse(.3, 1, s)) + force * f.ry * Math.sin(a * f.s + f.p), m = H / 2 - 3;
+        Y[o] = mele(H / 2 + m * Math.tanh((y - H / 2) / m), y, lisse(.45, .95, s));   // la pelote reste dans son cadre
+      }
+      X[o] = px; Y[o++] = f.yo; X[o] = px + pl; Y[o++] = f.yo;
+      for (let k = 1; k <= B; k++, o++) { const s = Math.pow(k / B, 1.5); X[o] = mele(px + pl, L + 4, s); Y[o] = mele(f.yo, f.yg, lisse(0, .42, s)); }
+    });
+  };
+  const trace = (i, de, a) => { let o = i * K + de; c.moveTo(X[o], Y[o]); for (let k = de + 1; k <= a; k++) { o++; c.lineTo(X[o], Y[o]); } };
+  let duree = 0;
+  const peint = (t, dt) => {
+    if (!L || !H) return;
+    duree += dt / 1000; place(calme ? 0 : duree); c.clearRect(0, 0, L, H);
+    c.lineWidth = L < 700 ? .9 : 1; c.strokeStyle = teinte; c.beginPath();
+    for (let i = 0; i < N; i++) { trace(i, 0, PROFIL.portrait ? K - 1 : A); if (!PROFIL.portrait) trace(i, A + 1, K - 1); } c.stroke();
+    for (const p of impulsions) {                                      // le courant : blanc à l'entrée, bleu clair à la sortie
+      p.q += p.v * dt / 1000 * (p.q > A ? .55 : 1.5); if (p.q > K + 8) { p.q = 0; p.i = Math.random() * N | 0; }
+      for (let j = 0; j < 9; j++) {
+        const b = Math.floor(p.q) - j; if (b < 1 || b >= K || (b >= A && b <= A + 1)) continue;
+        const o = p.i * K + b; c.strokeStyle = b > A ? `rgba(196,210,255,${(1 - j / 9) ** 2})` : `rgba(255,255,255,${(1 - j / 9) ** 2})`;
+        c.lineWidth = 2; c.beginPath(); c.moveTo(X[o - 1], Y[o - 1]); c.lineTo(X[o], Y[o]); c.stroke();
+      }
+    }
+    if (gravure) { const l = gravure.lp || pl; c.drawImage(gravure, px + (pl - l) / 2, 0, l, H); }
+  };
+  prepare(); anime(boite, peint);
+  if (PROFIL.portrait) {
+    const img = new Image(); img.onload = () => { photo = img; prepare(); peint(0, 0); };
+    img.onerror = () => { PROFIL.portrait = ''; prepare(); peint(0, 0); }; img.src = PROFIL.portrait;
+  }
+  const taille = new ResizeObserver(() => { if (boite.clientWidth !== L || boite.clientHeight !== H) { prepare(); peint(0, 0); } }); taille.observe(boite);
+}
+/* ───── Plaques en perspective : dessins des compétences et de l'architecture. ───── */
+const MOTIFS = {
+  fenetre: '<rect x="16" y="18" width="78" height="72" rx="4"/><path d="M16 32H94M24 25h0M30 25h0M36 25h0M26 44H60M26 54H82M26 64H72"/><rect class="plein" x="26" y="72" width="28" height="9" rx="4.5"/>',
+  code: '<path d="M18 22H48M28 35H62M38 48H80M38 61H66M28 74H56M18 87H32"/><path class="plein" d="M54 19h20v6H54zM68 32h22v6H68zM72 58h18v6H72z"/>',
+  table: '<path class="plein" d="M16 18H94V33H16z"/><path d="M16 18H94V92H16zM16 33H94M16 48H94M16 62H94M16 77H94M42 18V92M68 18V92"/>',
+  conteneurs: [[16, 18], [58, 18], [16, 58], [58, 58]].map(([x, y], i) => `<rect ${i === 1 ? 'class="plein"' : ''} x="${x}" y="${y}" width="36" height="34" rx="2"/><path d="M${x + 9} ${y + 6}v22M${x + 18} ${y + 6}v22M${x + 27} ${y + 6}v22"/>`).join(''),
+  reseau: '<path d="M55 55L24 26M55 55L90 24M55 55L92 78M55 55L52 94M55 55L18 74"/><circle class="plein" cx="55" cy="55" r="10"/><circle class="rond" cx="24" cy="26" r="6"/><circle class="rond" cx="90" cy="24" r="6"/><circle class="rond" cx="92" cy="78" r="6"/><circle class="rond" cx="52" cy="94" r="6"/><circle class="rond" cx="18" cy="74" r="6"/>',
+  boucle: '<path d="M84 40A34 34 0 1 0 89 62M88 22V42H68"/><path class="plein" d="M36 56L74 40 64 74 54 62z"/>',
+  branche: '<path d="M34 16V94M34 74C34 54 76 62 76 40V30"/><circle class="rond" cx="34" cy="24" r="6"/><circle class="rond" cx="34" cy="52" r="6"/><circle class="plein" cx="76" cy="28" r="8"/><circle class="rond" cx="34" cy="86" r="6"/>'
+};
+const plaque = m => `<svg class="plaque" viewBox="-97 -3 194 124" aria-hidden="true"><path class="tranche" d="M-95 55V63L0 118 95 63V55L0 110z"/><g transform="matrix(.866 .5 -.866 .5 0 0)"><rect class="dessus" width="110" height="110"/>${MOTIFS[m]}</g></svg>`;
+$$('[data-motif]').forEach((li, i) => { li.style.setProperty('--i', $$('#systeme li').indexOf(li)); li.insertAdjacentHTML('afterbegin', plaque(li.dataset.motif)); });
+/* ───── AIROBI ERP : captures réelles de l'application. ───── */
+const ECRANS = [
+  ['tableau', 'Tableau de bord', 'Chiffre du jour, factures en attente, alertes de stock et répartition des paiements.'],
+  ['vente', 'Vente', 'Client, produits, unités, remises et mode de paiement sur un seul écran.'],
+  ['stock', 'Stock', 'Quantités en cartons et en pièces, valeur du stock, ruptures et seuils minimums.'],
+  ['encaissement', 'Encaissement', 'Le client paie en dollars, la monnaie se rend en francs : le calcul est déjà fait.'],
+  ['cloture', 'Clôture de caisse', 'Le théorique face au réel, en francs et en dollars, au taux du soir.'],
+  ['rapports', 'Rapports', 'Valeur du stock, entrées et sorties, par magasin et par entrepôt.']
+];
+{
+  const rail = $('#rail'), onglets = $('#onglets');
+  rail.innerHTML = ECRANS.map(([id, nom, dit]) => `<figure><button type="button" class="ecran" data-grand="img/erp-${id}.webp" data-nom="${nom}" aria-label="Agrandir l'écran ${nom}"><picture><source media="(min-width:700px)" srcset="img/erp-${id}.webp" width="1600" height="900"><img src="img/erp-${id}-m.webp" width="640" height="800" loading="lazy" decoding="async" alt="AIROBI ERP, écran ${nom}"></picture></button><figcaption><b>${nom}</b>${fr(dit)}</figcaption></figure>`).join('');
+  onglets.innerHTML = ECRANS.map(([, nom], i) => `<button type="button" aria-pressed="${!i}">${nom}</button>`).join('');
+  let ici = 0;
+  const marge = () => parseFloat(getComputedStyle(rail).paddingLeft);
+  const va = i => rail.scrollTo({ left: rail.children[borne(i, 0, ECRANS.length - 1)].offsetLeft - rail.offsetLeft - marge(), behavior: calme ? 'auto' : 'smooth' });
+  const suit = () => {
+    const x = rail.scrollLeft + marge() + rail.offsetLeft, fin = rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 6;
+    let i = fin ? ECRANS.length - 1 : [...rail.children].reduce((m, f, k) => Math.abs(f.offsetLeft - x) < Math.abs(rail.children[m].offsetLeft - x) ? k : m, 0);
+    if (i === ici) return; ici = i;
+    [...onglets.children].forEach((b, k) => { b.setAttribute('aria-pressed', k === i); if (k === i) onglets.scrollTo({ left: b.offsetLeft - onglets.offsetLeft - 20, behavior: 'smooth' }); });
+  };
+  rail.addEventListener('scroll', suit, { passive: true });
+  rail.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); va(ici + d); } });
+  onglets.addEventListener('click', e => { const i = [...onglets.children].indexOf(e.target); if (i >= 0) va(i); });
+  $('#ecran-avant').addEventListener('click', () => va(ici - 1)); $('#ecran-apres').addEventListener('click', () => va(ici + 1));
+
+  /* Loupe : la capture en grand, à parcourir du doigt. */
+  const loupe = $('#loupe'), image = $('#loupe img');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-grand]'); if (!b) return;
+    image.src = b.dataset.grand; image.alt = b.dataset.nom; $('#loupe-nom').textContent = b.dataset.nom; loupe.showModal(); $('#loupe .vue').scrollTo(0, 0);
+  });
+  $('#loupe-fermer').addEventListener('click', () => loupe.close());
+}
+/* ───── Galerie web : une fiche par site, puis l'adresse qui s'écrit toute seule. ───── */
+{
+  $('#galerie').innerHTML = SITES.map((s, n) => `<div class="vitrine" data-n="${n}">
+    <div class="scene">
+      <div class="fenetre"><div class="adresse" aria-hidden="true"><i></i><i></i><i></i>${court(s.url)}</div><button type="button" class="vue-large"><img width="1424" height="890" loading="lazy" decoding="async"></button></div>
+      <div class="mobile"><img width="600" height="1227" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="fiche"><h4>${s.nom}</h4><p class="gris">${fr(s.texte)}</p>
+      <div class="choix" role="group" aria-label="Page affichée">${s.pages.map((p, i) => `<button type="button" data-p="${i}">${p.nom}</button>`).join('')}</div>
+      <ul class="techs" aria-label="Technologies">${s.technologies.map(t => `<li>${t}</li>`).join('')}</ul>
+      <a class="btn vide" href="${s.url}" target="_blank" rel="noopener">Ouvrir le site</a></div></div>`).join('');
+  const affiche = (v, i) => {
+    const s = SITES[v.dataset.n], p = s.pages[i], grand = $('.vue-large', v), mobile = $('.mobile', v), nom = `${s.nom}, ${p.nom}`;
+    $$('.choix button', v).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+    grand.dataset.grand = $('img', grand).src = p.image; grand.dataset.nom = nom; $('img', grand).alt = nom; grand.setAttribute('aria-label', `Agrandir : ${nom}`);
+    mobile.classList.toggle('absent', !p.mobile); if (p.mobile) { $('img', mobile).src = p.mobile; $('img', mobile).alt = `${nom}, sur téléphone`; }
+  };
+  $$('.vitrine').forEach(v => affiche(v, 0));
+  $('#galerie').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) affiche(b.closest('.vitrine'), +b.dataset.p); });
+  const noms = ['votre-boutique.cd', 'votre-restaurant.cd', 'votre-ecole.cd', 'votre-clinique.cd', 'votre-marque.com'], champ = $('#domaine'); let n = 0, k = noms[0].length, sens = -1, attente = 1600;
+  if (!calme) anime($('.libre'), (t, dt) => {
+    if ((attente -= dt) > 0) return; k += sens; champ.textContent = noms[n].slice(0, k) || '\u200b'; attente = sens < 0 ? 38 : 85;
+    if (k === 0) { sens = 1; n = (n + 1) % noms.length; attente = 300; } else if (sens > 0 && k === noms[n].length) { sens = -1; attente = 1900; }
+  });
+}
+/* ───── Bot Telegram : le code s'exécute ligne par ligne, puis le bot répond. ───── */
+{
+  const DEBUT = ['import telebot', '', 'bot = telebot.TeleBot(TOKEN)', ''], FIN = ['', 'bot.infinity_polling()'];
+  const BOT = {
+    stock: { code: ['    bas = produits_sous_seuil()', '    bot.reply_to(message, liste(bas))'], dit: '3 produits à commander :\nPanneaux 100w, 0 pièce\nStylo bille rouge, 0 pièce\nBouilloire 5L, 4 pièces' },
+    ventes: { code: ['    jour = chiffre_du_jour()', '    bot.reply_to(message, resume(jour))'], dit: 'Ventes du jour : 7 274 000 FC\n3 factures en attente' },
+    rapport: { code: ['    chat = message.chat.id', '    bot.send_document(chat, excel("7j"))'], dit: 'Voici le rapport de la semaine.', fichier: 'rapport-semaine.xlsx' }
+  };
+  const code = $('#code'), fil = $('#fil'), touches = $$('#touches button'); let tour = 0;
+  const colore = l => l.replace(/"[^"]*"/g, '<i>$&</i>').replace(/^(@[\w.]+|def|import)/, '<i>$1</i>');
+  const montre = c => { code.innerHTML = [...DEBUT, `@bot.message_handler(commands=["${c}"])`, `def ${c}(message):`, ...BOT[c].code, ...FIN].map(l => `<div>${colore(l)}</div>`).join(''); touches.forEach(b => b.setAttribute('aria-pressed', b.dataset.c === c)); };
+  const bulle = (html, cls = '') => { const d = document.createElement('div'); d.className = 'bulle ' + cls; d.innerHTML = html; fil.append(d); while (fil.children.length > 6) fil.firstChild.remove(); return d; };
+  const reponse = c => fr(BOT[c].dit) + (BOT[c].fichier ? `<span class="fichier"><svg viewBox="0 0 22 26" aria-hidden="true"><path d="M2 1h12l6 6v18H2zM14 1v6h6M6 13h10M6 17h10M6 21h6"/></svg>${BOT[c].fichier}</span>` : '');
+  const pause = ms => new Promise(r => setTimeout(r, calme ? 0 : ms));
+  async function lance(c) {
+    const moi = ++tour; $('.ecrit', fil)?.remove(); montre(c); bulle('/' + c, 'moi'); await pause(350); if (moi !== tour) return;
+    const e = bulle('<i></i><i></i><i></i>', 'ecrit');
+    for (const l of [...code.children].slice(4, 8)) { l.classList.add('vif'); await pause(320); if (moi !== tour) return; l.classList.remove('vif'); }
+    e.remove(); bulle(reponse(c));
+  }
+  $('#touches').addEventListener('click', e => { const b = e.target.closest('button'); if (b) lance(b.dataset.c); });
+  montre('stock'); bulle('/stock', 'moi'); bulle(reponse('stock'));
+}
+/* ───── Réseaux : quatre topologies, des câbles à couper, un calcul de ce qui reste relié. ───── */
+{
+  const rond = (n, d = 0) => Array.from({ length: n }, (_, k) => { const a = -Math.PI / 2 + (k + d) / n * TAU; return [180 + 138 * Math.cos(a), 150 + 116 * Math.sin(a)]; });
+  const switchs = ['Routeur', 'Switch 1', 'Switch 2', 'Switch 3', 'Switch 4', 'Switch 5', 'Switch 6'], s6 = [0, 1, 2, 3, 4, 5], r6 = rond(6);
+  const FORMES = {
+    etoile: { nom: 'Étoile', dit: "Chaque équipement a son propre câble vers le switch. Un câble coupé n'isole qu'un seul poste, et la panne se trouve vite. C'est la forme d'une boutique ou d'un bureau.", noms: ['Routeur', 'Switch', 'Serveur', 'Poste 1', 'Imprimante', 'Poste 2', 'Wi-Fi'], types: 'rsvpipw', pos: [r6[0], [180, 150], ...r6.slice(1)], liens: [0, 2, 3, 4, 5, 6].map(k => [1, k]) },
+    arbre: { nom: 'Arbre', dit: "Un switch par étage ou par service, tous rattachés au routeur. Le réseau grandit branche par branche, mais couper une branche isole tout ce qu'elle porte.", noms: ['Routeur', 'Switch A', 'Switch B', 'Serveur', 'Poste 1', 'Poste 2', 'Wi-Fi'], types: 'rssvppw', pos: [[180, 34], [96, 148], [264, 148], [44, 262], [140, 262], [220, 262], [316, 262]], liens: [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]] },
+    anneau: { nom: 'Anneau', dit: "Chaque équipement parle à ses deux voisins. Un câble coupé et les données repartent dans l'autre sens. Il faut deux coupures pour isoler quelqu'un.", noms: switchs, types: 'rssssss', pos: rond(7), liens: [0, 1, 2, 3, 4, 5, 6].map(k => [k, (k + 1) % 7]) },
+    maille: { nom: 'Maillée', dit: "Tout le monde est relié à tout le monde : 21 câbles pour 7 équipements. C'est la forme la plus résistante, et la plus chère à installer.", noms: switchs, types: 'rssssss', pos: rond(7), liens: s6.flatMap(a => Array.from({ length: 6 - a }, (_, k) => [a, a + k + 1])) }
+  };
+  const ICONES = { r: 'M-8 -1h16v7H-8zM-4 -1l-3 -7M4 -1l3 -7M-4 2.5h0M0 2.5h0', s: 'M-9 -4h18v8H-9zM-5 0h0M-1.5 0h0M2 0h0M5.5 0h0', v: 'M-6 -8h12v7H-6zM-6 -1h12v8H-6zM-3 -4.5h0M-3 3h0', p: 'M-8 -7h16v10H-8zM-4 7h8M0 3v4', i: 'M-8 -2H8v7H-8zM-5 -2v-6H5v6M-5 3H5v5H-5z', w: 'M-8 -2a11.5 11.5 0 0 1 16 0M-4.6 2a6.6 6.6 0 0 1 9.2 0M0 6h0' };
+  const cables = $('#cables'), noeuds = $('#noeuds'), dit = $('#topo-dit'), etat = $('#topo-etat'), formes = $('#formes');
+  let ici = 'etoile', coupes = new Set(), pos = FORMES.etoile.pos.map(p => [...p]), course = 0;
+  formes.innerHTML = Object.entries(FORMES).map(([k, f]) => `<button type="button" data-f="${k}">${f.nom}</button>`).join('');
+  const dispose = () => {
+    [...noeuds.children].forEach((g, i) => g.setAttribute('transform', `translate(${pos[i][0].toFixed(1)} ${pos[i][1].toFixed(1)})`));
+    FORMES[ici].liens.forEach(([a, b], i) => $$('line', cables.children[i]).forEach(l => { l.setAttribute('x1', pos[a][0]); l.setAttribute('y1', pos[a][1]); l.setAttribute('x2', pos[b][0]); l.setAttribute('y2', pos[b][1]); }));
+  };
+  const relies = () => {                                        // parcours en largeur depuis le routeur
+    const vus = new Set([0]), file = [0];
+    while (file.length) { const n = file.shift(); FORMES[ici].liens.forEach(([a, b], i) => { if (coupes.has(i)) return; const v = a === n ? b : b === n ? a : -1; if (v >= 0 && !vus.has(v)) { vus.add(v); file.push(v); } }); }
+    return vus;
+  };
+  const constate = () => {
+    const vus = relies(), f = FORMES[ici], seuls = f.noms.filter((_, i) => !vus.has(i));
+    [...noeuds.children].forEach((g, i) => g.classList.toggle('seul', !vus.has(i)));
+    [...cables.children].forEach((g, i) => { g.classList.toggle('coupe', coupes.has(i)); g.setAttribute('aria-label', `${coupes.has(i) ? 'Réparer' : 'Couper'} le câble entre ${f.noms[f.liens[i][0]]} et ${f.noms[f.liens[i][1]]}`); });
+    const c = coupes.size;
+    etat.textContent = !c ? `${f.liens.length} câbles, 7 équipements reliés. Touchez un câble pour le couper.` : seuls.length ? `${c} ${c > 1 ? 'câbles coupés' : 'câble coupé'}. Sans réseau : ${seuls.join(', ')}.` : `${c} ${c > 1 ? 'câbles coupés' : 'câble coupé'}, et tout le monde reste relié.`;
+  };
+  const forme = k => {
+    ici = k; coupes.clear(); const f = FORMES[k]; dit.textContent = fr(f.dit);
+    [...formes.children].forEach(b => b.setAttribute('aria-pressed', b.dataset.f === k));
+    cables.innerHTML = f.liens.map((_, i) => `<g class="lien" tabindex="0" role="button" data-i="${i}"><line class="cable"/><line class="flux" style="animation-delay:-${(i * .37 % 1.6).toFixed(2)}s"/><line class="prise"/></g>`).join('');
+    noeuds.innerHTML = f.noms.map((n, i) => `<g class="noeud"><circle r="18"/><path d="${ICONES[f.types[i]]}"/><text y="${k !== 'arbre' && k !== 'etoile' && i === 0 ? -26 : 34}">${n}</text></g>`).join('');
+    constate(); const de = pos.map(p => [...p]), t0 = performance.now(), moi = ++course;
+    const pas = t => { if (moi !== course) return; const s = calme ? 1 : lisse(0, 620, t - t0); pos = de.map((p, i) => [mele(p[0], f.pos[i][0], s), mele(p[1], f.pos[i][1], s)]); dispose(); if (s < 1) requestAnimationFrame(pas); };
+    dispose(); requestAnimationFrame(pas);
+  };
+  const coupe = g => { const i = +g.dataset.i; coupes.has(i) ? coupes.delete(i) : coupes.add(i); constate(); };
+  cables.addEventListener('click', e => { const g = e.target.closest('.lien'); if (g) coupe(g); });
+  cables.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); coupe(e.target.closest('.lien')); } });
+  formes.addEventListener('click', e => { const b = e.target.closest('button'); if (b) forme(b.dataset.f); });
+  forme('etoile');
+}
+/* ───── Calculateur d'adressage IP. ───── */
+{
+  const ip = $('#ip'), pre = $('#prefixe'), bits = $('#bits'), sortie = $('#resultats');
+  bits.innerHTML = ('<div>' + '<i></i>'.repeat(8) + '</div>').repeat(4); const cases = $$('i', bits);
+  const ecrit = n => [24, 16, 8, 0].map(d => n >>> d & 255).join('.');
+  const calcule = () => {
+    const p = +pre.value, m = ip.value.trim().match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/), bon = m && m.slice(1).every(o => +o < 256);
+    $('#prefixe-dit').textContent = '/' + p; cases.forEach((c, i) => c.className = i < p ? 'r' : '');
+    $('#bits-dit').textContent = fr(`${p} bits désignent le réseau (en bleu), ${32 - p} bits désignent la machine.`);
+    if (!bon) { sortie.innerHTML = '<dd style="grid-column:1/-1">Il faut quatre nombres de 0 à 255, séparés par des points. Exemple\u00a0: 192.168.10.24</dd>'; return; }
+    const n = m.slice(1).reduce((a, o) => (a << 8 | +o) >>> 0, 0), masque = ~0 << 32 - p >>> 0, res = (n & masque) >>> 0, fin = (res | ~masque) >>> 0;
+    sortie.innerHTML = [['Masque', ecrit(masque)], ['Réseau', ecrit(res)], ['Diffusion', ecrit(fin)], ['Première machine', ecrit(res + 1)], ['Dernière machine', ecrit(fin - 1)], ['Machines possibles', nombre(2 ** (32 - p) - 2)]].map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  };
+  ip.addEventListener('input', calcule); pre.addEventListener('input', calcule); calcule();
+}
+/* ───── Marchés : un cours simulé, un seuil, une alerte. ───── */
+{
+  const cv = $('#cours'), champ = $('#seuil'), boite = $('#alertes'), r = hasard(11), M = 150, serie = [];
+  let p = 100, v = 0, c, L, H, seuil = 100, acc = 0, repos = 0;
+  const suivant = () => { v = v * .9 + (r() - .5) * .5 + (100 - p) * .009; p = borne(p + v, 93.5, 106.5); return p; };
+  while (serie.length < M) serie.push(suivant());
+  const virgule = n => n.toFixed(1).replace('.', ','), y = n => mele(H - 26, 22, (n - 93) / 14);
+  const alerte = (monte, val) => {
+    const d = document.createElement('div'); d.className = 'alerte';
+    d.innerHTML = `<svg viewBox="0 0 34 34"><path d="M7 17l19-8-4 17-6-5-3 3v-5l8-7-10 6z"/></svg><span>Le cours ${monte ? 'dépasse' : 'repasse sous'} ${virgule(seuil)}</span><time>${new Date().toLocaleTimeString('fr-FR', { timeZone: 'Africa/Lubumbashi', hour: '2-digit', minute: '2-digit' })}</time>`;
+    boite.prepend(d); while (boite.children.length > 3) boite.lastChild.remove(); eclat = 1;
+  };
+  let eclat = 0;
+  const mesure = () => { L = cv.clientWidth; H = cv.clientHeight; c = ajuste(cv, L, H); };
+  const police = getComputedStyle(document.body).fontFamily;
+  const dessine = (t, dt) => {
+    if (!L || !H) return;
+    acc += dt; repos -= dt; eclat = Math.max(0, eclat - dt / 900);
+    while (acc > 95) { acc -= 95; const a = serie[serie.length - 1], b = suivant(); serie.push(b); serie.shift(); if (repos <= 0 && (a - seuil) * (b - seuil) < 0) { alerte(b > a, b); repos = 1800; } }
+    c.clearRect(0, 0, L, H); const fin = L < 960 ? L - 62 : L * .62, pas = fin / (M - 2), dx = acc / 95 * pas;
+    c.font = `13px ${police}`; c.textBaseline = 'middle'; c.lineWidth = 1;
+    for (const n of [94, 98, 102, 106]) { c.strokeStyle = '#1b202b'; c.beginPath(); c.moveTo(0, y(n)); c.lineTo(L, y(n)); c.stroke(); if (Math.abs(y(n) - y(seuil)) > 18) { c.fillStyle = '#7d8598'; c.fillText(n, fin + 16, y(n) - 10); } }
+    const x = i => i * pas - dx, dernier = mele(serie[M - 2], serie[M - 1], acc / 95);
+    const chemin = () => { c.beginPath(); for (let i = 0; i < M - 1; i++) c.lineTo(x(i), y(serie[i])); c.lineTo(fin, y(dernier)); };
+    const g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(31,69,255,.5)'); g.addColorStop(1, 'rgba(31,69,255,0)');
+    chemin(); c.lineTo(fin, H); c.lineTo(0, H); c.fillStyle = g; c.fill(); chemin(); c.strokeStyle = '#fff'; c.lineWidth = 2; c.lineJoin = 'round'; c.stroke();
+    c.setLineDash([6, 6]); c.strokeStyle = '#8ea9ff'; c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, y(seuil)); c.lineTo(L, y(seuil)); c.stroke(); c.setLineDash([]);
+    c.fillStyle = '#8ea9ff'; c.fillText(virgule(seuil), fin + 16, y(seuil) - 11);
+    if (eclat) { c.strokeStyle = `rgba(142,169,255,${eclat})`; c.beginPath(); c.arc(fin, y(dernier), 8 + (1 - eclat) * 34, 0, TAU); c.stroke(); }
+    c.fillStyle = '#fff'; c.beginPath(); c.arc(fin, y(dernier), 5, 0, TAU); c.fill();
+  };
+  champ.addEventListener('input', () => { const avant = seuil, d = serie[M - 1]; seuil = +champ.value; $('#seuil-dit').textContent = virgule(seuil); if ((d - avant) * (d - seuil) < 0) { alerte(d > seuil, d); repos = 900; } if (calme) dessine(0, 0); });
+  mesure(); alerte(false, 0); eclat = 0; const taille = new ResizeObserver(() => { mesure(); dessine(0, 0); }); taille.observe(cv); anime(cv, dessine);
+}
+/* Groupe de boutons à choix unique. */
+const choix = (boite, fait = () => {}) => boite.addEventListener('click', e => { const b = e.target.closest('button:not(:disabled)'); if (!b) return; $$('button:not(:disabled)', boite).forEach(x => x.setAttribute('aria-pressed', x === b)); fait(b); });
+/* ───── Eau : une commande validée met à jour le stock, la tournée et l'historique. ───── */
+{
+  let q = 4, lot = 1, stock = 110, faites = 1, litres = 200, enCours = false;
+  const voie = $('#voie'), faite = $('#faite'), camion = $('#camion'), long = voie.getTotalLength(), etapes = $$('#etapes-eau li'), bouton = $('#valider-eau');
+  faite.style.strokeDasharray = long;
+  const roule = s => { const a = voie.getPointAtLength(long * s), b = voie.getPointAtLength(Math.min(long, long * s + 2)), i = Math.atan2(b.y - a.y, b.x - a.x || 1) * 57.3; camion.setAttribute('transform', `translate(${a.x} ${a.y - 5}) rotate(${i}) scale(${innerWidth < 760 ? 1.45 : 1.15})`); faite.style.strokeDashoffset = long * (1 - s); };
+  const s = n => n > 1 ? 's' : '';
+  const affiche = () => { $('#quantite').textContent = q; $('#total-eau').textContent = `${q} bonbonne${s(q)} de 20 L, soit ${nombre(q * 20)} litres`; bouton.disabled = enCours || q > stock; bouton.textContent = enCours ? 'Livraison en cours' : q > stock ? 'Stock insuffisant' : 'Valider la commande'; $('#e-stock').textContent = stock; $('#e-cmd').textContent = faites; $('#e-litres').textContent = nombre(litres); };
+  const etape = n => etapes.forEach((e, i) => e.classList.toggle('fait', i <= n));
+  choix($('#achat'), b => { lot = +b.dataset.lot; q = lot === 1 ? 4 : 10; affiche(); }); choix($('#paie-eau'));
+  $('#moins').addEventListener('click', () => { q = Math.max(lot, q - lot); affiche(); }); $('#plus').addEventListener('click', () => { q = Math.min(lot === 1 ? 9 : 90, q + lot); affiche(); });
+  $('#commune').addEventListener('change', e => { if (!enCours) $('#route-fin').textContent = e.target.value; });
+  const pause = ms => new Promise(r => setTimeout(r, calme ? 60 : ms));
+  $('#commande-eau').addEventListener('submit', async e => {
+    e.preventDefault(); if (enCours || q > stock) return; enCours = true;
+    const n = q, lieu = $('#commune').value, paie = $('#paie-eau [aria-pressed=true]').textContent, li = document.createElement('li');
+    $('#route-fin').textContent = lieu; li.innerHTML = '<b></b><span></span>'; $('b', li).textContent = `${n} bonbonne${s(n)}, ${lieu}`; const etat = $('span', li); etat.textContent = 'Reçue'; $('#histoire').prepend(li); while ($('#histoire').children.length > 3) $('#histoire').lastChild.remove();
+    faites++; roule(0); etape(0); affiche(); await pause(1100);
+    stock -= n; etape(1); etat.textContent = 'Préparée'; affiche(); await pause(1100);
+    etape(2); etat.textContent = 'En route';
+    await new Promise(fini => { if (calme) { roule(1); return fini(); } const t0 = performance.now(), pas = t => { const x = borne((t - t0) / 3600, 0, 1); roule(lisse(0, 1, x)); x < 1 ? requestAnimationFrame(pas) : fini(); }; requestAnimationFrame(pas); });
+    etape(3); litres += n * 20; etat.textContent = paie === 'Mobile Money' ? 'Livrée, payée par Mobile Money' : 'Livrée, payée à la livraison'; enCours = false; affiche();
+  });
+  $('#histoire').innerHTML = '<li><b>10 bonbonnes, Katuba</b><span>Livrée, payée par Mobile Money</span></li>';
+  roule(0); affiche();
+  $$('#compare li').forEach(li => $('span', li).insertAdjacentHTML('afterend', '<svg viewBox="0 0 84 26" aria-hidden="true"><path d="M1 13C8-6 16 30 9 21S20-4 24 9 12 30 22 23 30-3 35 8 30 26 38 20 44 13 52 13H83"/></svg>'));
+}
+/* ───── AIROBI ORDER : la même commande vue par le client et par le commerce. ───── */
+{
+  const PRODUITS = [
+    ['Sucre 1 kg', 3500, '<path d="M13 14h22l4 26H9z"/><path d="M15 14c2-7 16-7 18 0"/><path class="plein" d="M13 22h22l1.6 10H11.4z"/>'],
+    ['Savon', 4500, '<rect x="7" y="20" width="34" height="19" rx="9"/><rect class="plein" x="14" y="26" width="20" height="7" rx="3.5"/><circle cx="33" cy="11" r="3.5"/><circle cx="24" cy="8" r="2"/>'],
+    ['Sel 500 g', 1000, '<path d="M13 8h22v32H13zM13 14h22"/><circle class="plein" cx="24" cy="27" r="6.5"/>'],
+    ['Parapluie', 4000, '<path class="plein" d="M6 25a18 18 0 0 1 36 0c-3-3-6-3-9 0-3-3-6-3-9 0-3-3-6-3-9 0-3-3-6-3-9 0z"/><path d="M24 7V4M24 25v13a4 4 0 0 0 8 0"/>']
+  ];
+  const ETATS = ['Nouvelle', 'En préparation', 'En livraison', 'Livrée'], GESTES = ['Préparer', 'Envoyer', 'Marquer livrée'];
+  const NOTES = ['Le commerce vient de la recevoir. Préparez-la depuis son tableau de bord.', 'Le commerce prépare vos articles.', 'Le livreur est en chemin.', 'Commande terminée.'];
+  const panier = [1, 2, 0, 0], liste = [{ n: 42, qui: 'Client à Kenya', art: 3, total: 12500, paie: 'À la livraison', etat: 2 }, { n: 41, qui: 'Cliente à Katuba', art: 2, total: 8000, paie: 'Mobile Money', etat: 3 }];
+  let mienne = null, vue = 'client';
+  $('#produits').innerHTML = PRODUITS.map(([nom, prix, d], i) => `<li><svg viewBox="0 0 48 48" aria-hidden="true">${d}</svg><b>${nom}</b><span>${nombre(prix)} FC</span><div class="qte"><button type="button" data-i="${i}" data-d="-1" aria-label="Retirer ${nom}">−</button><output></output><button type="button" data-i="${i}" data-d="1" aria-label="Ajouter ${nom}">+</button></div></li>`).join('');
+  const compte = () => [panier.reduce((a, b) => a + b, 0), panier.reduce((a, b, i) => a + b * PRODUITS[i][1], 0)];
+  const client = () => {
+    const [n, t] = compte(); $$('#produits output').forEach((o, i) => o.textContent = panier[i]);
+    $('#panier-n').textContent = n ? `${n} article${n > 1 ? 's' : ''}` : 'Panier vide'; $('#panier-t').textContent = nombre(t) + '\u00a0FC'; $('#valider-order').disabled = !n;
+    $('#tel-choix').hidden = !!mienne; $('#tel-choix').style.display = mienne ? 'none' : 'grid'; $('#tel-suivi').hidden = !mienne; $('#tel-note').textContent = mienne ? 'Suivi' : 'Catalogue';
+    if (mienne) { $('#suivi-titre').textContent = `Commande n°\u00a0${mienne.n}, ${nombre(mienne.total)}\u00a0FC`; $$('#suivi li').forEach((li, i) => li.classList.toggle('fait', i <= mienne.etat)); $('#suivi-note').textContent = NOTES[mienne.etat]; }
+  };
+  const commerce = () => {
+    $('#o-n').textContent = liste.length; const a = liste.filter(c => c.etat < 3).length; $('#o-a').textContent = a; $('#o-t').textContent = nombre(liste.reduce((s, c) => s + c.total, 0));
+    $('#commandes').innerHTML = liste.slice(0, 4).map(c => `<li class="${c.neuve ? 'neuve' : ''}"><div><b>N°\u00a0${c.n}, ${c.qui}</b><span>${c.art} articles, ${nombre(c.total)}\u00a0FC, ${c.paie === 'Mobile Money' ? 'Mobile Money' : 'paiement à la livraison'}</span><span style="color:#fff">${ETATS[c.etat]}</span></div>${c.etat < 3 ? `<button type="button" data-n="${c.n}">${GESTES[c.etat]}</button>` : '<i>Terminée</i>'}</li>`).join('').replace(/\b1 articles/g, '1 article');
+    const p = $('#pastille'), neuves = liste.filter(c => c.etat === 0).length; p.hidden = !neuves || vue === 'commerce'; p.textContent = neuves;
+  };
+  $('#produits').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; panier[b.dataset.i] = borne(panier[b.dataset.i] + +b.dataset.d, 0, 20); client(); });
+  choix($('#paie-order'));
+  $('#valider-order').addEventListener('click', () => {
+    const [art, total] = compte(); if (!art) return;
+    mienne = { n: liste[0].n + 1, qui: 'vous', art, total, paie: $('#paie-order [aria-pressed=true]').textContent, etat: 0, neuve: true }; client();
+    const f = $('#fil-order'); f.classList.remove('passe'); void f.offsetWidth; f.classList.add('passe');
+    setTimeout(() => { liste.unshift(mienne); commerce(); }, calme || innerWidth < 900 ? 0 : 650);
+  });
+  $('#nouvelle').addEventListener('click', () => { mienne = null; panier.fill(0); client(); });
+  $('#commandes').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const c = liste.find(x => x.n === +b.dataset.n); c.etat++; c.neuve = false; commerce(); client(); });
+  const montre = v => { vue = v; $('#cotes').classList.toggle('commerce', v === 'commerce'); $('#cote-client').setAttribute('aria-pressed', v === 'client'); $('#cote-commerce').setAttribute('aria-pressed', v === 'commerce'); commerce(); };
+  $('#cote-client').addEventListener('click', () => montre('client')); $('#cote-commerce').addEventListener('click', () => montre('commerce'));
+  client(); commerce();
+}
+/* ───── Processus : un fil tout emmêlé qui se détend, étape après étape. ───── */
+{
+  const cv = $('#deroule'); let c, L, H, couche, t0 = 0;
+  const mesure = () => { L = cv.clientWidth; H = cv.clientHeight; c = ajuste(cv, L, H); couche = L > 400; const g = couche ? c.createLinearGradient(0, 0, L, 0) : c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#fff'); g.addColorStop(.35, '#fff'); g.addColorStop(1, '#3a5cff'); c.strokeStyle = g; };
+  const P = 1300, X = new Float32Array(P), Y = new Float32Array(P);
+  const dessine = (t, dt) => {
+    if (!L || !H) return;
+    t0 += dt / 1000; const long = couche ? L : H, large = couche ? H : L, R = couche ? 64 : 26, tours = couche ? 44 : 46, dec = couche ? .06 : 0;
+    for (let i = 0; i < P; i++) {
+      const s = i / (P - 1), d = Math.pow(1 - lisse(dec, .84, s), 1.25), a = s * tours * TAU + t0 * .25, r = R * d * (.62 + .38 * Math.sin(s * 61 + t0 * .4)), u = s * long + r * 1.15 * Math.cos(a), v = large / 2 + r * Math.sin(a * .93 + 1) + R * .34 * d * Math.sin(s * 19 - t0 * .5);
+      X[i] = couche ? u : v; Y[i] = couche ? v : u;
+    }
+    c.clearRect(0, 0, L, H); c.lineWidth = 1.8; c.beginPath(); for (let i = 0; i < P; i++) c.lineTo(X[i], Y[i]); c.stroke();
+    const q = t0 * 190 % (P + 60) | 0; c.save(); c.strokeStyle = '#fff'; c.lineWidth = 3.5; c.beginPath(); for (let i = Math.max(0, q - 46); i < Math.min(P, q); i++) c.lineTo(X[i], Y[i]); c.stroke(); c.restore();
+  };
+  mesure(); const taille = new ResizeObserver(() => { mesure(); dessine(0, 0); }); taille.observe(cv); anime(cv, dessine);
+}
+/* ───── Contact : le formulaire compose un message, WhatsApp ou l'email l'envoie. ───── */
+{
+  const v = id => $('#' + id).value.trim(), copier = $('#copier');
+  const texte = () => `Bonjour Jenovic${v('nom') ? `, je suis ${v('nom')}${v('entreprise') ? ` (${v('entreprise')})` : ''}` : v('entreprise') ? `, je vous écris de la part de ${v('entreprise')}` : ''}. Je vous contacte pour : ${$('#besoin').value}.${v('message') ? '\n\n' + v('message') : ''}`;
+  const compose = () => {
+    const m = texte(); $('#apercu').textContent = m; $('#par-whatsapp').href = `https://wa.me/${PROFIL.whatsapp}?text=${encodeURIComponent(m)}`;
+    if (PROFIL.email) { $('#par-email').hidden = false; $('#par-email').href = `mailto:${PROFIL.email}?subject=${encodeURIComponent($('#besoin').value)}&body=${encodeURIComponent(m)}`; }
+  };
+  $('#formulaire').addEventListener('input', compose); $('#formulaire').addEventListener('submit', e => { e.preventDefault(); $('#par-whatsapp').click(); });
+  document.addEventListener('click', e => { const a = e.target.closest('[data-besoin]'); if (a) { $('#besoin').value = a.dataset.besoin; compose(); } });
+  copier.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(texte()); copier.textContent = 'Message copié'; }
+    catch { const s = getSelection(), r = document.createRange(); r.selectNodeContents($('#apercu')); s.removeAllRanges(); s.addRange(r); copier.textContent = 'Message sélectionné, à copier'; }
+    setTimeout(() => copier.textContent = 'Copier le message', 2600);
+  });
+  const lien = (id, url, dit, attente) => { const e = $('#c-' + id); if (!url) { e.className = 'vide'; e.textContent = attente; return; } const a = document.createElement('a'); a.href = url; a.textContent = dit; if (/^http/.test(url)) { a.target = '_blank'; a.rel = 'noopener'; } e.replaceWith(a); };
+  lien('whatsapp', PROFIL.whatsapp && 'https://wa.me/' + PROFIL.whatsapp, '+' + PROFIL.whatsapp.replace(/^(\d{3})(\d{3})(\d{3})(\d+)$/, '$1 $2 $3 $4'), 'numéro à compléter');
+  lien('email', PROFIL.email && 'mailto:' + PROFIL.email, PROFIL.email, 'adresse à compléter');
+  lien('github', PROFIL.github, court(PROFIL.github), 'lien à compléter');
+  lien('linkedin', PROFIL.linkedin, court(PROFIL.linkedin), 'lien à compléter');
+  compose();
+  $$('[data-depot]').forEach(a => PROFIL.github ? a.href = PROFIL.github + '/' + a.dataset.depot : a.remove());   // liens vers le code
+}
+
+/* ───── Grands noms : ajustés à la largeur exacte une fois la police chargée. ───── */
+{
+  const nom = $('.nom'), titre = $('#accueil h1');
+  const cale = () => {
+    const place = innerWidth - 2 * parseFloat(getComputedStyle($('.bas')).paddingLeft); nom.style.fontSize = '100px'; nom.style.fontSize = 100 * place / $('span', nom).offsetWidth + 'px';
+    titre.style.fontSize = ''; const s = $('span', titre), l = s.scrollWidth; if (l > titre.clientWidth) titre.style.fontSize = parseFloat(getComputedStyle(titre).fontSize) * titre.clientWidth / l + 'px';
+  };
+  cale(); document.fonts?.ready.then(cale); document.fonts?.addEventListener('loadingdone', cale); let l = innerWidth; addEventListener('resize', () => { if (innerWidth !== l) { l = innerWidth; cale(); } });
+}
+}
+</script>
+</body>
+</html>
