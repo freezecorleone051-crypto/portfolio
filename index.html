@@ -162,7 +162,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
   </div>
 </section>
 <style>
-.projet{padding-top:clamp(72px,9vw,140px)}#airobi{padding-top:clamp(44px,5vw,72px)}
+.projet{padding-top:clamp(72px,9vw,140px)}#sites{padding-top:clamp(44px,5vw,72px)}
 .tete{display:grid;gap:16px;margin-bottom:clamp(28px,3.4vw,48px)}.tete p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#d5d9e3;max-width:36em}.tete .btn{justify-self:start}
 .tete>div{display:grid;gap:18px}@media(min-width:960px){.tete{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:64px;align-items:start}}
 .large{width:var(--l);margin-inline:calc(50% - var(--l)/2)}
@@ -190,6 +190,23 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
 <section id="projets" class="bande">
   <div class="tete" style="margin-bottom:0"><h2>Mes projets informatiques</h2><p>Cinq projets, du logiciel de gestion au réseau local. Les démonstrations de cette page fonctionnent vraiment : touchez, essayez, coupez un câble.</p></div>
 
+<style>
+#galerie{display:grid;gap:clamp(64px,8vw,112px)}.vitrine{display:grid;gap:34px}
+.scene{position:relative;padding-bottom:19%}
+.fenetre{border:1px solid #39415a;border-radius:clamp(8px,1vw,14px);overflow:hidden;background:#10131b}
+.adresse{display:flex;align-items:center;gap:10px;height:clamp(30px,3.4vw,42px);padding:0 14px;font-size:14px;color:var(--gris);border-bottom:1px solid #39415a;white-space:nowrap}.adresse i{width:9px;height:9px;border-radius:50%;background:#39415a}.adresse i:nth-child(3){margin-right:10px}
+.scene .fenetre img{width:100%;height:auto;aspect-ratio:1424/890;object-fit:cover;object-position:top;cursor:zoom-in}.scene button{display:block;width:100%}
+.mobile{position:absolute;right:-2%;bottom:0;width:26%;border:clamp(3px,.45vw,6px) solid #000;outline:1px solid #596074;border-radius:clamp(14px,2.2vw,30px);overflow:hidden;background:#000;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}.mobile img{width:100%;height:auto}.mobile.absent{transform:translateY(8%);opacity:0;pointer-events:none}
+.fiche{display:grid;gap:16px;align-content:start}.fiche h4{font-size:24px;letter-spacing:-.012em}.fiche .btn{justify-self:start}
+.choix{display:flex;flex-wrap:wrap;gap:8px}.choix button{min-height:44px;padding:0 16px;border:1px solid #4a5163;border-radius:99px;font-size:15.5px;transition:background .2s,color .2s,border-color .2s}.choix [aria-pressed=true]{background:#fff;border-color:#fff;color:#000}
+.exemple-demo{margin-left:auto;padding:1px 10px 2px;border-radius:99px;background:#fff;color:#000;font-size:14px;font-weight:600}@media(max-width:700px){.adresse .hote{display:none}}.suite-demo{display:grid;gap:14px;border-top:1px solid #39415a;padding-top:18px;margin-top:4px}
+@media(min-width:960px){.vitrine{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:56px}.scene{padding-bottom:9%}.mobile{right:-3%;width:26%}}
+@media(hover:hover){.choix button:hover{border-color:#fff}}
+</style>
+  <article id="sites" class="projet">
+    <div class="tete"><h3>Création de sites web</h3><p>Des sites professionnels, rapides et pensés d'abord pour le téléphone : c'est là que vos clients vous cherchent.</p></div>
+    <div id="galerie"></div>
+  </article>
   <article id="airobi" class="projet">
     <div class="tete">
       <h3>AIROBI ERP</h3>
@@ -219,28 +236,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{background:none;b
       <li data-motif="table"><div><h4>La base</h4><p class="techno">PostgreSQL</p><p class="gris">Facture, mouvement de stock et journal d'audit sont écrits dans l'espace réservé à l'entreprise.</p></div></li>
     </ol>
   </article>
-<style>
-#galerie{display:grid;gap:clamp(64px,8vw,112px)}.vitrine{display:grid;gap:34px}
-.scene{position:relative;padding-bottom:19%}
-.fenetre{border:1px solid #39415a;border-radius:clamp(8px,1vw,14px);overflow:hidden;background:#10131b}
-.adresse{display:flex;align-items:center;gap:10px;height:clamp(30px,3.4vw,42px);padding:0 14px;font-size:14px;color:var(--gris);border-bottom:1px solid #39415a;white-space:nowrap}.adresse i{width:9px;height:9px;border-radius:50%;background:#39415a}.adresse i:nth-child(3){margin-right:10px}
-.scene .fenetre img{width:100%;height:auto;aspect-ratio:1424/890;object-fit:cover;object-position:top;cursor:zoom-in}.scene button{display:block;width:100%}
-.mobile{position:absolute;right:-2%;bottom:0;width:26%;border:clamp(3px,.45vw,6px) solid #000;outline:1px solid #596074;border-radius:clamp(14px,2.2vw,30px);overflow:hidden;background:#000;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s}.mobile img{width:100%;height:auto}.mobile.absent{transform:translateY(8%);opacity:0;pointer-events:none}
-.fiche{display:grid;gap:16px;align-content:start}.fiche h4{font-size:24px;letter-spacing:-.012em}.fiche .btn{justify-self:start}
-.choix{display:flex;flex-wrap:wrap;gap:8px}.choix button{min-height:44px;padding:0 16px;border:1px solid #4a5163;border-radius:99px;font-size:15.5px;transition:background .2s,color .2s,border-color .2s}.choix [aria-pressed=true]{background:#fff;border-color:#fff;color:#000}
-.libre{display:grid;gap:24px;margin-top:clamp(48px,6vw,84px)}.libre .fenetre{height:clamp(150px,22vw,270px);display:flex;flex-direction:column}.libre .adresse{height:clamp(44px,4.6vw,58px);font-size:clamp(17px,2vw,24px);color:#fff;border:0;border-bottom:1px solid #39415a}.libre .adresse b{font-weight:480}.libre .adresse b::after{content:"";display:inline-block;width:2px;height:1.05em;background:var(--bleu);margin-left:3px;vertical-align:-.16em;animation:curseur 1.1s steps(1) infinite}@keyframes curseur{50%{opacity:0}}
-.libre .fenetre div:last-child{flex:1;background:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 1px),#1a1f2b calc(12.5% - 1px) 12.5%)}
-@media(min-width:960px){.vitrine{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:56px}.scene{padding-bottom:9%}.mobile{right:-3%;width:26%}.libre{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;align-items:center}}
-@media(hover:hover){.choix button:hover{border-color:#fff}}
-</style>
-  <article id="sites" class="projet">
-    <div class="tete"><h3>Création de sites web</h3><p>Des sites professionnels, rapides et pensés d'abord pour le téléphone : c'est là que vos clients vous cherchent.</p></div>
-    <div id="galerie"></div>
-    <div class="libre">
-      <div class="fenetre" aria-hidden="true"><div class="adresse"><b id="domaine">votre-boutique.cd</b></div><div></div></div>
-      <div class="fiche"><h4>La prochaine réalisation peut être la vôtre</h4><p class="gris">Cette galerie accueillera chaque nouveau site : captures, objectif, technologies et lien pour le visiter.</p><a class="btn" href="#contact" data-besoin="Création d'un site web">Parler de mon site</a></div>
-    </div>
-  </article>
+
 <style>
 .duo{display:grid;gap:18px}
 .code{border:1px solid var(--trait);border-radius:10px;background:var(--plan);padding:18px 0;font:13px/1.85 var(--mono);letter-spacing:-.2px;overflow-x:auto}.code div{padding:0 13px;min-height:1.85em;white-space:pre;width:max-content;min-width:100%;border-left:2px solid transparent;transition:background .25s,border-color .25s}.code .vif{background:#16235e;border-color:var(--arc)}.code i{font-style:normal;color:var(--arc)}
@@ -327,7 +323,7 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px
 .eau>div{display:grid;gap:18px;align-content:center;justify-items:start}.eau .clair{font-size:clamp(18px,1.6vw,21px);line-height:1.5}
 .stade{justify-self:start;line-height:1.6;border:1.5px solid currentColor;border-radius:99px;padding:5px 14px;font-size:15px;font-weight:560}
 #bouteilles{width:100%;height:auto;max-width:560px;justify-self:center}#bouteilles .vague{animation:vague 4.5s linear infinite}@keyframes vague{to{transform:translateX(-120px)}}#bouteilles .bulles circle{animation:monte 4s ease-in infinite}@keyframes monte{0%{transform:translateY(0);opacity:0}15%{opacity:.9}100%{transform:translateY(-190px);opacity:0}}
-.etat-projet{display:flex;flex-wrap:wrap;align-items:center;gap:14px}.btn.blanc{background:#fff;border-color:#fff;color:#000}
+.etat-projet{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .proto{display:grid;margin-top:clamp(40px,5vw,72px);border-radius:18px;overflow:hidden}
 .client{background:#fff;color:#000;padding:clamp(22px,3vw,40px);display:grid;gap:20px;align-content:start}.client h4,.maison h4{font-size:24px;letter-spacing:-.012em}
 .client .champ label,.client .legende{color:#4b5265}.client .choix button{border-color:#aeb6c8}.client .choix [aria-pressed=true]{background:#000;border-color:#000;color:#fff}.client .choix button:disabled{color:#8a91a3;border-style:dashed;cursor:default}
@@ -344,14 +340,14 @@ input[type=range]{appearance:none;-webkit-appearance:none;width:100%;height:44px
 .couvre{font-size:clamp(23px,2.3vw,28px);letter-spacing:-.015em;margin-top:clamp(52px,6vw,84px)}.prevu{display:grid;gap:30px;margin-top:clamp(52px,6vw,84px)}.couvre+.prevu{margin-top:24px}.prevu h4{margin-bottom:8px}.prevu li{padding:7px 0;border-top:1px solid #4d6bff;color:#eef1ff}
 @media(min-width:760px){.prevu{grid-template-columns:repeat(3,1fr);gap:40px}.compare li{grid-template-columns:minmax(0,2fr) minmax(0,4fr) 84px minmax(0,4fr);align-items:center;gap:20px}.compare svg{width:84px;height:26px}}
 @media(min-width:960px){.eau{grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px}.proto{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-@media(hover:hover){.btn.blanc:hover{background:#000;border-color:#000;color:#fff}.client .choix button:hover{border-color:#000}.compteur button:hover{background:var(--bleu)}.client .btn:not(:disabled):hover{background:#000;border-color:#000;color:#fff}}
+@media(hover:hover){.client .choix button:hover{border-color:#000}.compteur button:hover{background:var(--bleu)}.client .btn:not(:disabled):hover{background:#000;border-color:#000;color:#fff}}
 </style>
 <section id="entrepreneuriat">
   <div class="bleu">
     <div class="tete" style="margin-bottom:0"><h2>Entrepreneuriat &amp; Business</h2><p>Je développe aussi mes propres projets d'entreprise. En voici deux, montrés tels qu'ils sont aujourd'hui : le premier est en développement, le second est encore un concept. Chacun a son prototype à essayer.</p></div>
     <article id="eau">
       <div class="eau">
-        <div><h3>AIROBI Distribution d'eau</h3><p class="clair">Livrer de l'eau en bonbonnes, surtout en format 20 L, au détail comme en gros. Le client commande en ligne, le dépôt prépare, le livreur suit sa tournée et chacun sait où en est la livraison.</p><p class="clair">Une première version tourne en développement, avec Django et PostgreSQL : un espace pour le client, le gérant, le livreur et le patron.</p><div class="etat-projet"><p class="stade">En développement</p><a class="btn blanc" data-depot="airobi-water" target="_blank" rel="noopener">Voir le code</a></div></div>
+        <div><h3>AIROBI Distribution d'eau</h3><p class="clair">Livrer de l'eau en bonbonnes, surtout en format 20 L, au détail comme en gros. Le client commande en ligne, le dépôt prépare, le livreur suit sa tournée et chacun sait où en est la livraison.</p><p class="clair">Une première version tourne en développement, avec Django et PostgreSQL : un espace pour le client, le gérant, le livreur et le patron.</p><div class="etat-projet"><p class="stade">En développement</p></div></div>
         <svg id="bouteilles" viewBox="0 0 560 450" role="img" aria-label="Trois bonbonnes d'eau de 20 litres">
           <defs>
             <path id="corps" d="M106 40V62C104 92 30 96 30 150V196q9 8 0 16V328q9 8 0 16V396Q30 420 54 420H206Q230 420 230 396V344q-9-8 0-16V212q-9-8 0-16V150C230 96 156 92 154 62V40z"/>
@@ -558,6 +554,16 @@ const SITES = [
       { nom: 'Démo de caisse', image: 'img/site-demo.webp' },
       { nom: 'Tarifs', image: 'img/site-tarifs.webp', mobile: 'img/site-tarifs-m.webp' }
     ]
+  },
+  {
+    demo: true, nom: 'Rangi, boutique de pagnes', url: 'demo-boutique.html', adresse: '<span class="hote">jenovicmutala.pages.dev/</span>demo-boutique',
+    texte: 'Un exemple de site pour un commerce. La boutique est inventée, mais le site fonctionne : on déplie un pagne, on choisit la longueur, on le voit cousu, puis on prépare la commande WhatsApp.',
+    technologies: ['HTML', 'CSS', 'JavaScript', 'SVG'],
+    pages: [
+      { nom: 'Accueil', image: 'img/rangi-accueil.webp', mobile: 'img/rangi-accueil-m.webp' },
+      { nom: 'Tenues', image: 'img/rangi-tenues.webp', mobile: 'img/rangi-tenues-m.webp' },
+      { nom: 'Commande', image: 'img/rangi-commande.webp', mobile: 'img/rangi-commande-m.webp' }
+    ]
   }
 ];
 
@@ -754,17 +760,17 @@ const ECRANS = [
   });
   $('#loupe-fermer').addEventListener('click', () => loupe.close());
 }
-/* ───── Galerie web : une fiche par site, puis l'adresse qui s'écrit toute seule. ───── */
+/* ───── Galerie web : une fiche par site ; « demo » marque un exemple qui n'est pas un vrai client. ───── */
 {
   $('#galerie').innerHTML = SITES.map((s, n) => `<div class="vitrine" data-n="${n}">
     <div class="scene">
-      <div class="fenetre"><div class="adresse" aria-hidden="true"><i></i><i></i><i></i>${court(s.url)}</div><button type="button" class="vue-large"><img width="1424" height="890" loading="lazy" decoding="async"></button></div>
+      <div class="fenetre"><div class="adresse" aria-hidden="true"><i></i><i></i><i></i><span>${s.adresse || court(s.url)}</span>${s.demo ? '<span class="exemple-demo">Démonstration</span>' : ''}</div><button type="button" class="vue-large"><img width="1424" height="890" loading="lazy" decoding="async"></button></div>
       <div class="mobile"><img width="600" height="1227" loading="lazy" decoding="async"></div>
     </div>
     <div class="fiche"><h4>${s.nom}</h4><p class="gris">${fr(s.texte)}</p>
       <div class="choix" role="group" aria-label="Page affichée">${s.pages.map((p, i) => `<button type="button" data-p="${i}">${p.nom}</button>`).join('')}</div>
       <ul class="techs" aria-label="Technologies">${s.technologies.map(t => `<li>${t}</li>`).join('')}</ul>
-      <a class="btn vide" href="${s.url}" target="_blank" rel="noopener">Ouvrir le site</a></div></div>`).join('');
+      <a class="btn vide" href="${s.url}" target="_blank" rel="noopener">Ouvrir ${s.demo ? 'la démonstration' : 'le site'}</a>${s.demo ? '<div class="suite-demo"><p>La prochaine réalisation peut être la vôtre.</p><a class="btn" href="#contact" data-besoin="Création d\'un site web">Parler de mon site</a></div>' : ''}</div></div>`).join('');
   const affiche = (v, i) => {
     const s = SITES[v.dataset.n], p = s.pages[i], grand = $('.vue-large', v), mobile = $('.mobile', v), nom = `${s.nom}, ${p.nom}`;
     $$('.choix button', v).forEach((b, k) => b.setAttribute('aria-pressed', k === i));
@@ -773,11 +779,6 @@ const ECRANS = [
   };
   $$('.vitrine').forEach(v => affiche(v, 0));
   $('#galerie').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) affiche(b.closest('.vitrine'), +b.dataset.p); });
-  const noms = ['votre-boutique.cd', 'votre-restaurant.cd', 'votre-ecole.cd', 'votre-clinique.cd', 'votre-marque.com'], champ = $('#domaine'); let n = 0, k = noms[0].length, sens = -1, attente = 1600;
-  if (!calme) anime($('.libre'), (t, dt) => {
-    if ((attente -= dt) > 0) return; k += sens; champ.textContent = noms[n].slice(0, k) || '\u200b'; attente = sens < 0 ? 38 : 85;
-    if (k === 0) { sens = 1; n = (n + 1) % noms.length; attente = 300; } else if (sens > 0 && k === noms[n].length) { sens = -1; attente = 1900; }
-  });
 }
 /* ───── Bot Telegram : le code s'exécute ligne par ligne, puis le bot répond. ───── */
 {

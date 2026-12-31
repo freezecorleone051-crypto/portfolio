@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Rangi, boutique de pagnes (démonstration)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Site de démonstration d'une boutique de pagnes inventée, réalisé par Jenovic Mutala.">
+<meta name="theme-color" content="#ffc629">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Rangi, boutique de pagnes (démonstration)">
+<meta property="og:description" content="Un exemple de site pour un commerce, réalisé par Jenovic Mutala. La boutique est inventée, le site fonctionne.">
+<meta property="og:image" content="https://jenovicmutala.pages.dev/apercu-demo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ffc629'/%3E%3Cpath d='M12 20h40M12 32h40M12 44h40' stroke='%231b1208' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:opsz,wght@9..40,400..700&display=swap" rel="stylesheet">
+<style>
+/* Tout le site prend la couleur du pagne déplié : --fond et --encre changent avec lui. */
+@property --fond{syntax:'<color>';inherits:true;initial-value:#ffc629}
+@property --encre{syntax:'<color>';inherits:true;initial-value:#1b1208}
+:root{--marge:clamp(20px,4.6vw,72px);transition:--fond .55s,--encre .35s}
+*{box-sizing:border-box;margin:0;min-width:0}
+body{background:var(--fond);color:var(--encre);font:400 17px/1.5 "DM Sans",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Anton,"Arial Narrow",Impact,sans-serif;font-weight:400;line-height:1.1;letter-spacing:.004em;text-wrap:balance}
+h2{font-size:clamp(44px,5.1vw,76px)}h3{font-size:26px;line-height:1.1}
+button,select,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}a{color:inherit;text-underline-offset:3px}ul{list-style:none;padding:0}
+:focus-visible{outline:3px solid var(--encre);outline-offset:3px}
+.plein{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;background:var(--encre);color:var(--fond);font-weight:650;font-size:17.5px;border-radius:6px;text-decoration:none;transition:transform .2s}.plein:active{transform:scale(.98)}
+.tissu{background-image:var(--t)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.demo{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 16px;padding:8px var(--marge);background:#17120d;color:#fff;font-size:14px;text-align:center}.demo b{display:none;font-weight:400}@media(min-width:600px){.demo b{display:inline}}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px var(--marge)}
+header>a{font:400 34px/1 Anton,"Arial Narrow",Impact,sans-serif;text-decoration:none}
+nav{display:flex;align-items:center;gap:clamp(18px,2.4vw,34px)}nav a{display:none;text-decoration:none;font-weight:550}nav a:hover{text-decoration:underline}
+nav button{display:flex;align-items:center;gap:9px;min-height:44px;font-weight:650}nav button b{display:grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:13px;background:var(--encre);color:var(--fond);font-size:15px}
+@media(min-width:760px){nav a{display:block}}
+</style>
+</head>
+<body>
+<p class="demo"><span>Démonstration : boutique inventée<b>, rien n'y est vendu</b></span><a href="index.html">Quitter la démo</a></p>
+<header>
+  <a href="#haut" id="haut">Rangi</a>
+  <nav aria-label="Boutique"><a href="#pagnes">Pagnes</a><a href="#cousu">Tenues</a><a href="#magasin">Le magasin</a><button type="button" id="ouvrir">Commande <b id="nombre">0</b></button></nav>
+</header>
+
+<style>
+#pagnes{display:grid;gap:22px 64px;padding:10px var(--marge) clamp(56px,7vw,100px)}
+#pagnes h1{font-size:clamp(46px,13.4vw,64px);line-height:1.12}.intro{max-width:27em}
+.pile{display:grid;gap:3px}
+.pile button{position:relative;display:block;width:100%;height:42px;text-align:left;transition:height .5s cubic-bezier(.3,.9,.3,1),transform .25s;filter:drop-shadow(0 3px 2px rgb(20 8 0/.28))}
+.pile li:nth-child(3n+1) button{margin-left:-5px;width:calc(100% + 3px)}.pile li:nth-child(3n+2) button{margin-left:4px;width:calc(100% - 2px)}
+.pile [aria-expanded=true]{height:var(--ouvert)!important;cursor:default}
+.plis{position:absolute;inset:0;display:flex;flex-direction:column}
+.plis i{flex:1;border-radius:7px/50%;background-image:linear-gradient(rgb(255 255 255/.26),transparent 32%,transparent 52%,rgb(20 6 0/.5)),var(--t);background-size:auto,auto;background-position:0 0,0 calc(var(--i)*var(--ouvert)/-4);transition:border-radius .4s}
+[aria-expanded=true] .plis i{border-radius:0;background-image:linear-gradient(rgb(255 255 255/.14),transparent 9%,transparent 90%,rgb(20 6 0/.24)),var(--t)}[aria-expanded=true] .plis i:first-child{border-radius:7px 7px 0 0}[aria-expanded=true] .plis i:last-child{border-radius:0 0 4px 4px}
+.nom{position:absolute;right:12px;top:50%;translate:0 -50%;padding:2px 11px 3px;background:#fff;color:#17120d;border-radius:3px;font-size:15px;font-weight:600;line-height:1.45;transition:opacity .2s}[aria-expanded=true] .nom{opacity:0}
+.fiche{position:absolute;left:14px;bottom:14px;max-width:min(300px,78%);padding:12px 16px 14px;background:#fff;color:#17120d;border-radius:4px;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .35s;pointer-events:none;font-size:15.5px;line-height:1.4}
+.fiche strong{display:block;font:400 28px/1.12 Anton,"Arial Narrow",Impact,sans-serif;margin-bottom:3px}[aria-expanded=true] .fiche{opacity:1;transform:none;transition-delay:.18s}
+.achat{display:grid;gap:16px;align-content:start}
+fieldset{border:0;padding:0}legend{padding:0;margin-bottom:8px;font-weight:600}
+.coupes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.coupes button{min-height:52px;border:2px solid var(--encre);border-radius:6px;font-weight:650}.coupes [aria-pressed=true]{background:var(--encre);color:var(--fond)}
+.ligne{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.prix{font:400 38px/1 Anton,"Arial Narrow",Impact,sans-serif}.ligne .plein{flex:1 1 210px}
+.pile{--ouvert:228px}
+@media(min-width:960px){
+  #pagnes{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr;padding-top:26px}#pagnes h1{font-size:clamp(68px,7.3vw,112px)}.intro{font-size:19px}.pile{grid-column:2;grid-row:1/4;--ouvert:326px}.pile button{height:52px}.achat{max-width:440px;margin-top:14px}.fiche{left:22px;bottom:22px}.nom{right:18px;font-size:16px}
+}
+@media(hover:hover){.pile [aria-expanded=false]:hover{transform:translateX(-12px)}.coupes [aria-pressed=false]:hover{background:color-mix(in srgb,var(--encre) 12%,transparent)}}
+</style>
+<main>
+<section id="pagnes">
+  <h1>Dépliez celui qui vous plaît.</h1>
+  <p class="intro">Rangi veut dire « couleur » en swahili. Huit pagnes en coton, coupés à la longueur que vous voulez.</p>
+  <ul class="pile" id="pile"></ul>
+  <div class="achat">
+    <fieldset><legend id="legende">Longueur</legend><div class="coupes" id="coupes"><button type="button" data-y="2">2 yards</button><button type="button" data-y="4">4 yards</button><button type="button" data-y="6">6 yards</button></div></fieldset>
+    <p id="conseil"></p>
+    <div class="ligne"><span class="prix" id="prix"></span><button type="button" class="plein" id="ajouter">Ajouter à ma commande</button></div>
+  </div>
+</section>
+
+<style>
+#cousu{background:#fff;color:#17120d;--encre:#17120d;padding:clamp(52px,5.6vw,84px) var(--marge)}
+.titre{display:grid;gap:12px 64px;align-items:center}.titre p{margin-bottom:18px;font-size:clamp(17px,1.4vw,19px)}.titre h2{text-wrap:wrap}
+.pastilles{display:grid;grid-template-columns:repeat(8,1fr);gap:clamp(5px,1vw,12px);max-width:620px}.pastilles button{width:100%;aspect-ratio:1;border-radius:50%;background-size:88px auto;border:clamp(2px,.3vw,4px) solid #fff;outline:2.5px solid transparent;transition:outline-color .2s}.pastilles [aria-pressed=true]{outline-color:#17120d}
+.tenues{display:grid;grid-template-columns:1.5fr 1fr;grid-template-rows:auto auto;gap:14px 14px;margin:clamp(26px,2.4vw,36px) -8px 0;align-items:end}.tenues figure{display:grid;gap:10px;justify-items:center}.tenues svg{width:100%;height:auto;overflow:visible;filter:drop-shadow(0 14px 12px rgb(40 20 0/.2))}.tenues figcaption{font-weight:600}
+.tenues figure:first-child{grid-row:1/3}
+@media(min-width:760px){.tenues{grid-template-columns:1fr 1.22fr 1fr;grid-template-rows:auto;gap:clamp(28px,5vw,84px);max-width:1220px;margin-inline:auto}.tenues figure:first-child{grid-row:auto;order:1}.tenues figure:nth-child(2){order:0}.tenues figure:nth-child(3){order:2}}
+@media(min-width:960px){.titre{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+</style>
+<section id="cousu">
+  <div class="titre"><h2>Voyez-le cousu.</h2><div><p>Touchez un pagne : la robe, la chemise et le sac changent avec lui.</p><div class="pastilles" id="pastilles" role="group" aria-label="Choisir un pagne"></div></div></div>
+  <div class="tenues">
+    <figure><svg viewBox="0 0 300 416" role="img" aria-label="Robe dans le pagne choisi"><defs id="defs"></defs>
+      <g stroke="#17120d" stroke-width="2.4" stroke-linejoin="round"><path class="t" d="M98 48C70 50 44 78 40 122Q66 142 104 128C108 104 106 74 98 48Z"/><path class="t" d="M202 48C230 50 256 78 260 122Q234 142 196 128C192 104 194 74 202 48Z"/><path class="t" d="M110 40Q150 88 190 40L206 48C204 92 194 132 187 168C211 232 243 312 260 384C226 406 188 398 150 406C112 398 74 406 40 384C57 312 89 232 113 168C106 132 96 92 94 48Z"/></g>
+      <g fill="none" stroke="#17120d" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"><path d="M130 190C118 260 102 330 88 392M150 192V400M170 190C182 260 198 330 212 392M118 196C98 262 78 320 64 380M182 196C202 262 222 320 236 380M60 74C56 92 54 108 54 124M240 74C244 92 246 108 246 124M76 62C72 84 72 108 74 130M224 62C228 84 228 108 226 130"/></g>
+      <path d="M113 162Q150 174 187 162L190 184Q150 196 110 184Z" fill="var(--uni)" stroke="#17120d" stroke-width="2.4"/><path d="M110 40Q150 88 190 40L198 44Q150 100 102 44Z" fill="var(--uni)" stroke="#17120d" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M150 192C180 192 187 178 187 168C211 232 243 312 260 384C226 406 188 398 150 406Z" fill="#17120d" opacity=".1"/></svg><figcaption>Robe, 6 yards</figcaption></figure>
+    <figure><svg viewBox="0 0 300 312" role="img" aria-label="Chemise dans le pagne choisi">
+      <g stroke="#17120d" stroke-width="2.6" stroke-linejoin="round"><path class="t" d="M88 42C56 54 36 88 20 138L70 160L90 116Z"/><path class="t" d="M212 42C244 54 264 88 280 138L230 160L210 116Z"/><path class="t" d="M110 30L82 44C76 120 78 220 74 290Q150 304 226 290C222 220 224 120 218 44L190 30Q150 70 110 30Z"/></g>
+      <path d="M150 58V297" stroke="#17120d" stroke-width="2.6"/><path d="M150 58V297C190 298 210 294 226 290C222 220 224 120 218 44L190 30Q176 48 150 58Z" fill="#17120d" opacity=".09"/>
+      <g fill="var(--uni)" stroke="#17120d" stroke-width="2.6" stroke-linejoin="round"><path d="M110 30Q126 50 150 58L128 88L98 40Z"/><path d="M190 30Q174 50 150 58L172 88L202 40Z"/><path d="M176 122H210V152Q193 164 176 152Z"/></g>
+      <g fill="#fff" stroke="#17120d" stroke-width="1.8"><circle cx="150" cy="98" r="4.6"/><circle cx="150" cy="142" r="4.6"/><circle cx="150" cy="186" r="4.6"/><circle cx="150" cy="230" r="4.6"/><circle cx="150" cy="272" r="4.6"/></g></svg><figcaption>Chemise, 4 yards</figcaption></figure>
+    <figure><svg viewBox="0 0 300 312" role="img" aria-label="Sac dans le pagne choisi">
+      <path d="M104 128C104 24 196 24 196 128" fill="none" stroke="#17120d" stroke-width="17"/><path d="M104 128C104 24 196 24 196 128" fill="none" stroke="var(--uni)" stroke-width="12"/>
+      <path class="t" d="M52 118H248L262 288Q150 306 38 288Z" stroke="#17120d" stroke-width="2.6" stroke-linejoin="round"/><path d="M52 118H248L250 144H50Z" fill="var(--uni)" stroke="#17120d" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M176 144H250L262 288Q222 296 180 298Z" fill="#17120d" opacity=".1"/><path d="M92 131h24M184 131h24" stroke="#17120d" stroke-width="2.4" stroke-dasharray="4 4"/></svg><figcaption>Sac, 2 yards</figcaption></figure>
+  </div>
+</section>
+
+<style>
+#magasin{padding:clamp(56px,7vw,104px) var(--marge);display:grid;gap:clamp(28px,4vw,52px)}
+#magasin dl{display:grid;gap:22px 48px;margin:0}#magasin dl div{border-top:3px solid var(--encre);padding-top:14px}dt{font:400 26px/1.1 Anton,"Arial Narrow",Impact,sans-serif;margin-bottom:6px}dd{margin:0}
+@media(min-width:760px){#magasin dl{grid-template-columns:repeat(3,1fr)}}
+footer{display:grid;gap:18px;justify-items:start;padding:34px var(--marge) 44px;background:#17120d;color:#fff}footer p{max-width:36em}footer .plein{background:#fff;color:#17120d}
+@media(min-width:960px){footer{grid-template-columns:1fr auto;align-items:center}}
+</style>
+<section id="magasin">
+  <h2 id="etat">Le magasin</h2>
+  <dl>
+    <div><dt>Horaires</dt><dd>Du lundi au samedi, de 8 h à 18 h. Fermé le dimanche.</dd></div>
+    <div><dt>Adresse</dt><dd>Avenue de l'Exemple, Lubumbashi. Le tissu se touche avant de s'acheter.</dd></div>
+    <div><dt>Livraison</dt><dd>Partout en ville, ou retrait au magasin. Paiement en espèces ou par Mobile Money.</dd></div>
+  </dl>
+</section>
+</main>
+<footer><p>Rangi n'existe pas : ce site est une démonstration réalisée par Jenovic Mutala, développeur web à Lubumbashi. Les prix, les horaires et l'adresse sont des exemples.</p><a class="plein" href="index.html#contact">Un site pour mon commerce</a></footer>
+
+<style>
+dialog{position:fixed;inset:auto 0 0;width:100%;max-width:none;max-height:92dvh;margin:0;padding:0;border:0;border-radius:16px 16px 0 0;background:#fff;color:#17120d;--encre:#17120d;--fond:#fff;overflow:auto}dialog::backdrop{background:rgb(20 10 0/.55)}
+dialog[open]{animation:monte .4s cubic-bezier(.2,.9,.3,1)}@keyframes monte{from{transform:translateY(40px);opacity:0}}
+.panneau{display:grid;gap:18px;padding:20px 22px 26px}.panneau>div:first-child{display:flex;justify-content:space-between;align-items:center}.panneau h2{font-size:38px}#fermer{min-width:44px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#lignes{display:grid;gap:12px}#lignes li{display:grid;grid-template-columns:64px 1fr auto;gap:14px;align-items:center}#lignes i{height:64px;border-radius:5px;background-size:104px auto}#lignes b{display:block;font-weight:650}#lignes span{font-size:15.5px;color:#5d5348}
+.combien{display:flex;align-items:center;gap:4px}.combien button{width:40px;height:44px;font-size:22px;border-radius:6px;background:#f1ece4}.combien output{min-width:26px;text-align:center;font-weight:650}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid;padding-top:14px;font-weight:600}
+.champs{display:grid;gap:12px}.champs label{display:grid;gap:5px;font-weight:600;font-size:15.5px}.champs input,.champs select{height:50px;padding:0 14px;border:2px solid #17120d;border-radius:6px;background:#fff;font-weight:400;font-size:17px}
+.bulle{position:relative;background:#d9fdd3;border-radius:4px 14px 14px 14px;padding:12px 15px;white-space:pre-line;font-size:16px;line-height:1.45}.panneau .plein{background:#0b7a3e;color:#fff}#recu{font-weight:600}#recu:empty{display:none}
+@media(min-width:760px){dialog{inset:0 0 0 auto;width:460px;max-height:none;height:100dvh;border-radius:0}.panneau{padding:26px 30px}.champs{grid-template-columns:1fr 1fr}@keyframes monte{from{transform:translateX(60px);opacity:0}}}
+</style>
+<dialog id="commande" aria-labelledby="titre-commande"><div class="panneau">
+  <div><h2 id="titre-commande">Ma commande</h2><button type="button" id="fermer">Fermer</button></div>
+  <ul id="lignes"></ul>
+  <p class="total"><span>Total</span><span class="prix" id="total"></span></p>
+  <div class="champs"><label>Votre nom<input id="nom" autocomplete="name" placeholder="Grâce"></label><label>Commune<select id="commune"><option>Lubumbashi</option><option>Kampemba</option><option>Kamalondo</option><option>Katuba</option><option>Kenya</option><option>Ruashi</option><option>Annexe</option></select></label></div>
+  <p class="bulle" id="message"></p>
+  <button type="button" class="plein" id="envoyer">Commander sur WhatsApp</button>
+  <p id="recu" role="status"></p>
+</div></dialog>
+
+<script>
+{
+/* ───── Les tissus : chaque motif est une tuile SVG qui se répète sans raccord visible. ───── */
+const tour = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const rond = (x, y, r, f, s = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${s}/>`;
+const trace = (d, f, s = '') => `<path d="${d}" fill="${f}" ${s}/>`;
+const pose = (x, y, a, k, g) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})">${g}</g>`;
+const suite = g => { let s = g; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+/* une forme qui touche le bord est redessinée de l'autre côté de la tuile */
+const boucle = (w, h, g) => tour(9, i => `<g transform="translate(${(i % 3 - 1) * w} ${((i / 3 | 0) - 1) * h})">${g}</g>`);
+/* les fines craquelures de la cire */
+const cire = (w, h, g, teinte = '#fff') => { const r = suite(g); return boucle(w, h, tour(5, () => { let x = r() * w, y = r() * h, a = r() * 6.3, d = `M${x.toFixed(1)} ${y.toFixed(1)}`; for (let i = 0; i < 6; i++) { a += (r() - .5) * 1.5; x += Math.cos(a) * 13; y += Math.sin(a) * 13; d += `L${x.toFixed(1)} ${y.toFixed(1)}`; } return trace(d, 'none', `stroke="${teinte}" stroke-opacity=".34" stroke-width=".9"`); })); };
+
+const MOTIFS = {
+  soleil() {
+    const n = '#4a0722', rayon = (r, l, f) => trace(`M0 ${-r}C${l} ${-r - 12} ${l} ${-r - 24} 0 ${-r - 34}C${-l} ${-r - 24} ${-l} ${-r - 12} 0 ${-r}Z`, f, `stroke="${n}" stroke-width="2"`);
+    const astre = tour(16, i => `<g transform="rotate(${i * 22.5})">${rayon(30, 8, i % 2 ? '#ff7a1a' : '#ffd23f')}</g>`) + rond(0, 0, 29, '#ffd23f', `stroke="${n}" stroke-width="2.4"`) + rond(0, 0, 20, '#d81e5b', `stroke="${n}" stroke-width="2"`) + tour(10, i => `<g transform="rotate(${i * 36})">${rond(0, -13.5, 2.6, '#fff')}</g>`) + rond(0, 0, 7.5, '#ffd23f');
+    return { w: 156, h: 156, fond: '#d81e5b', g: tour(4, i => pose(i % 2 * 156, (i / 2 | 0) * 156, 11, .62, astre)) + pose(78, 78, 0, 1, astre) + tour(4, i => `<g transform="rotate(${i * 90} 78 78)">${rond(78, 2, 4.4, '#ffd23f')}${rond(66, 3, 2.6, '#fff')}${rond(90, 3, 2.6, '#fff')}</g>`), cire: 7 };
+  },
+  kafubu() {
+    const onde = (y, c, e, dx, s = '') => trace(`M${dx - 200} ${y}` + tour(3, () => 'c20 -22 60 -22 80 0s60 22 80 0'), 'none', `stroke="${c}" stroke-width="${e}" ${s}`);
+    const poisson = trace('M-19 0C-10 -12 8 -12 17 0C8 12 -10 12 -19 0Z', '#ffc53d', 'stroke="#071d40" stroke-width="2"') + trace('M-16 0L-29 -9V9Z', '#ff5a36', 'stroke="#071d40" stroke-width="2" stroke-linejoin="round"') + rond(8, -2, 2.2, '#071d40') + trace('M-6 -7Q0 0 -6 7M0 -8Q6 0 0 8', 'none', 'stroke="#071d40" stroke-width="1.6"');
+    return { w: 160, h: 120, fond: '#0d3f86', g: tour(2, k => { const y = 30 + k * 60, x = k * 80; return onde(y, '#071d40', 25, x) + onde(y - 5, '#fff', 8, x) + onde(y + 4, '#38b0e3', 6, x) + onde(y - 5, '#0d3f86', 2, x, 'stroke-dasharray="3 7"'); }) + pose(118, 60, -4, .92, poisson) + pose(38, 120, -4, .92, poisson) + pose(38, 0, -4, .92, poisson) + tour(4, i => rond([18, 34, 98, 114][i], [58, 62, 118, 2][i], 3, '#ff5a36')), cire: 11 };
+  },
+  jacaranda() {
+    const n = '#1d0f45', petale = trace('M0 -5C-15 -12 -17 -32 0 -37C17 -32 15 -12 0 -5Z', '#a78bf2', `stroke="${n}" stroke-width="2"`) + trace('M0 -10C-6 -16 -6 -25 0 -29C6 -25 6 -16 0 -10Z', '#dccdff');
+    const fleur = tour(5, i => `<g transform="rotate(${i * 72})">${petale}</g>`) + rond(0, 0, 8.5, '#ffd34d', `stroke="${n}" stroke-width="2"`) + tour(5, i => `<g transform="rotate(${i * 72 + 36})">${rond(0, -4.6, 1.5, n)}</g>`);
+    const fougere = trace('M0 46C4 16 -4 -14 0 -46', 'none', 'stroke="#ffd34d" stroke-width="2.6"') + tour(9, i => tour(2, s => `<g transform="translate(0 ${38 - i * 9.6}) rotate(${s ? 58 : -58})">${trace('M0 0C-4.5 -6 -4 -13 0 -17C4 -13 4.5 -6 0 0Z', '#ffd34d')}</g>`));
+    return { w: 168, h: 168, fond: '#43248f', g: boucle(168, 168, pose(126, 42, 42, .98, fougere) + pose(42, 126, 42, .98, fougere)) + pose(44, 44, 8, 1.06, fleur) + pose(128, 128, 40, 1.06, fleur) + boucle(168, 168, tour(6, i => pose([92, 8, 84, 160, 100, 20][i], [84, 88, 6, 78, 100, 160][i], i * 61, .5, trace('M0 -12C-9 -4 -7 8 0 12C7 8 9 -4 0 -12Z', '#dccdff')))), cire: 23 };
+  },
+  malachite() {
+    const T = ['#0f7f5e', '#04372b', '#18a67c', '#0a5743', '#8ee6c1', '#0f7f5e', '#04372b', '#2dc394', '#0a5743', '#b9f3da', '#0f7f5e'];
+    const anneau = (R, a, b) => { let d = ''; for (let i = 0; i <= 48; i++) { const t = i / 48 * 6.28319, r = R * (1 + .09 * Math.sin(3 * t + a) + .05 * Math.sin(5 * t + b)); d += (i ? 'L' : 'M') + (Math.cos(t) * r * 1.16).toFixed(1) + ' ' + (Math.sin(t) * r).toFixed(1); } return d + 'Z'; };
+    const pierre = (R, a, b) => T.map((c, i) => trace(anneau(R * (1 - i * .088), a + i * .07, b + i * .1), c)).join('');
+    return { w: 210, h: 190, fond: '#0a5743', g: boucle(210, 190, `<g transform="translate(40 36)">${pierre(66, .4, 1)}</g><g transform="translate(150 22)">${pierre(58, 2, .3)}</g><g transform="translate(96 118)">${pierre(74, 1.2, 2.6)}</g><g transform="translate(196 116)">${pierre(56, 3.4, 1.4)}</g>`), cire: 31 };
+  },
+  croisette() {
+    const bras = 'M-10 -10L-19 -52C-12 -60 12 -60 19 -52L10 -10L52 -19C60 -12 60 12 52 19L10 10L19 52C12 60 -12 60 -19 52L-10 10L-52 19C-60 12 -60 -12 -52 -19Z';
+    const lingot = trace(bras, '#d9733a', 'stroke="#ffd9a8" stroke-width="2.6" stroke-linejoin="round"') + trace('M0 -48V48M-48 0H48', 'none', 'stroke="#8f3d17" stroke-width="7" stroke-linecap="round"') + trace('M-3 -48V-3H-48M3 48V3H48', 'none', 'stroke="#ffb583" stroke-width="2.6" stroke-linecap="round"');
+    const grain = rond(0, 0, 6.5, '#ffd9a8') + tour(8, i => `<g transform="rotate(${i * 45})">${rond(0, -14, 2.7, '#d9733a')}</g>`) + tour(12, i => `<g transform="rotate(${i * 30})">${rond(0, -22, 1.7, '#ffd9a8')}</g>`);
+    return { w: 150, h: 150, fond: '#1d1110', g: tour(4, i => pose(i % 2 * 150, (i / 2 | 0) * 150, 45, .8, lingot)) + pose(75, 75, 45, .8, lingot) + tour(2, i => pose(75, i * 150, 0, 1, grain) + pose(i * 150, 75, 0, 1, grain)), cire: 41 };
+  },
+  termitiere() {
+    const n = '#4d0d08', butte = trace('M-38 62C-34 34 -27 14 -20 -4C-15 -18 -12 -36 0 -60C10 -40 13 -22 19 -6C27 14 34 34 38 62Z', '#cf3a22', `stroke="${n}" stroke-width="2.4"`) + trace('M-8 62C-9 30 -6 2 0 -44C8 -12 15 24 18 62Z', '#92190f') + trace('M-29 50C-24 30 -19 14 -13 0M27 50C23 34 19 20 14 8', 'none', 'stroke="#ff9d5c" stroke-width="3.4" stroke-linecap="round"') + rond(-15, 34, 3.4, '#ffc94d') + rond(-10, 14, 2.7, '#ffc94d') + rond(5, 40, 3.2, '#ffc94d') + rond(3, 16, 2.6, '#ffc94d');
+    const herbe = tour(5, i => trace(`M${-12 + i * 6} 0Q${-14 + i * 7} -10 ${-18 + i * 9} ${-17 - (i % 2) * 6}`, 'none', 'stroke="#1c6b3c" stroke-width="3" stroke-linecap="round"'));
+    const rang = trace('M-10 62H160V74H-10Z', n) + tour(10, i => trace(`M${i * 14} 74L${7 + i * 14} 64L${14 + i * 14} 74Z`, '#ffc94d'));
+    return { w: 140, h: 172, fond: '#ffb52e', g: tour(3, k => { const y = -86 + 74 + k * 86 - 0, d = k % 2 ? 70 : 0; return `<g transform="translate(0 ${y})">${rang}${tour(3, i => pose(i * 140 - 70 + d, 0, 0, .96, butte))}${tour(3, i => pose(i * 140 + d, 62, 0, 1, herbe))}</g>`; }), cire: 53 };
+  },
+  cauris() {
+    const coque = trace('M0 -30C17 -30 23 -12 21 3C19 20 10 30 0 30C-10 30 -19 20 -21 3C-23 -12 -17 -30 0 -30Z', '#fff7e6', 'stroke="#ff3d7f" stroke-width="2.4"') + trace('M0 -23C5 -10 5 10 0 24C-5 10 -5 -10 0 -23Z', '#141414') + tour(7, i => trace(`M-8.5 ${-14 + i * 5}H-3.4M8.5 ${-14 + i * 5}H3.4`, 'none', 'stroke="#141414" stroke-width="1.7" stroke-linecap="round"'));
+    const point = trace('M0 -9L9 0L0 9L-9 0Z', '#ff3d7f') + trace('M0 -4L4 0L0 4L-4 0Z', '#141414');
+    return { w: 124, h: 124, fond: '#141414', g: boucle(124, 124, pose(31, 31, 45, .92, coque) + pose(93, 31, -45, .92, coque) + pose(31, 93, -45, .92, coque) + pose(93, 93, 45, .92, coque)) + tour(9, i => pose(i % 3 * 62, (i / 3 | 0) * 62, 0, (i % 2) ? .62 : 1, point)), cire: 61 };
+  },
+  mangue() {
+    const n = '#5a1604', fruit = trace('M2 -42C28 -44 42 -20 37 8C32 34 11 46 -9 41C-34 34 -40 6 -29 -16C-22 -31 -12 -41 2 -42Z', '#ee4b1c', `stroke="${n}" stroke-width="2.4"`) + trace('M3 -31C21 -31 30 -14 26 7C22 26 7 34 -7 30C-24 25 -28 5 -20 -11C-15 -22 -7 -30 3 -31Z', '#ffd43c', `stroke="${n}" stroke-width="1.8"`) + trace('M3 -19C13 -18 17 -7 14 6C11 17 3 21 -5 18C-14 14 -15 2 -10 -7C-7 -14 -3 -19 3 -19Z', '#fff3c4', `stroke="${n}" stroke-width="1.6"`) + tour(5, i => trace(`M${-9 + i * 4.6} ${10 - i * 5}l3 -8`, 'none', `stroke="${n}" stroke-width="1.6" stroke-linecap="round"`));
+    const feuille = trace('M0 0C10 -16 34 -22 52 -12C40 6 16 10 0 0Z', '#157a45', `stroke="${n}" stroke-width="2.2"`) + trace('M4 -1C18 -7 32 -11 47 -11M18 -5l3 -8M28 -9l3 -6M20 -5l7 6M30 -8l7 5', 'none', 'stroke="#9be08a" stroke-width="1.8" stroke-linecap="round"');
+    const m = `<g transform="translate(4 -42)">${feuille}<g transform="scale(-1 1) rotate(14)">${feuille}</g></g>` + fruit;
+    return { w: 172, h: 172, fond: '#ffb914', g: boucle(172, 172, pose(45, 50, 14, .95, m) + pose(131, 136, 14, .95, m) + `<g transform="translate(131 50) scale(-1 1)">${pose(0, 0, 200, .6, m)}</g><g transform="translate(45 136) scale(-1 1)">${pose(0, 0, 200, .6, m)}</g>`) + tour(8, i => rond([88, 88, 4, 168, 88, 4, 86, 170][i], [6, 92, 92, 6, 168, 168, 48, 50][i], i % 2 ? 3 : 4.4, '#ee4b1c')), cire: 71 };
+  }
+};
+/* ───── La boutique : prix d'exemple pour 6 yards, en francs congolais. ───── */
+const PAGNES = [
+  { id: 'mangue', nom: 'Mangue', dit: 'La saison des mangues, de l\'arbre au marché.', prix: 45000, fond: '#12703f', encre: '#ffffff', uni: '#157a45' },
+  { id: 'soleil', nom: 'Soleil', dit: 'Midi, en pleine saison sèche.', prix: 42000, fond: '#ff8a1f', encre: '#1b1208', uni: '#ffd23f' },
+  { id: 'cauris', nom: 'Cauris', dit: 'Des coquillages alignés comme un collier.', prix: 54000, fond: '#ff5c93', encre: '#1b1208', uni: '#ff3d7f' },
+  { id: 'jacaranda', nom: 'Jacaranda', dit: 'Les fleurs mauves des avenues de Lubumbashi.', prix: 48000, fond: '#ffc629', encre: '#1b1208', uni: '#ffd34d' },
+  { id: 'malachite', nom: 'Malachite', dit: 'Les anneaux verts de la pierre du Katanga.', prix: 60000, fond: '#a9ecd0', encre: '#04291f', uni: '#b9f3da' },
+  { id: 'termitiere', nom: 'Termitière', dit: 'Les hautes termitières rouges de la savane.', prix: 45000, fond: '#c5341d', encre: '#ffffff', uni: '#92190f' },
+  { id: 'kafubu', nom: 'Kafubu', dit: 'Le courant et les poissons de la rivière.', prix: 48000, fond: '#8fd6f5', encre: '#0a1f3d', uni: '#ff5a36' },
+  { id: 'croisette', nom: 'Croisette', dit: 'La croix de cuivre qui servait de monnaie.', prix: 54000, fond: '#e2824a', encre: '#1d1110', uni: '#ffd9a8' }
+];
+const CONSEILS = { 2: '2 yards : un pagne à nouer, ou un grand sac.', 4: '4 yards : une chemise ou une robe simple.', 6: '6 yards : une tenue complète.' };
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], francs = n => n.toLocaleString('fr-FR').replace(/\s/g, '\u00a0') + '\u00a0FC', trouve = id => PAGNES.find(p => p.id === id);
+let choix = 'jacaranda', yards = 6; const panier = [];
+
+/* chaque tissu devient une image de fond (--t) */
+const styles = document.createElement('style'); document.head.append(styles);
+for (const p of PAGNES) {
+  const m = MOTIFS[p.id](); p.motif = m; m.dessin = `<rect width="${m.w}" height="${m.h}" fill="${m.fond}"/>${m.g}${cire(m.w, m.h, m.cire)}`;
+  styles.append(`.t-${p.id}{--t:url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${m.w}" height="${m.h}" viewBox="0 0 ${m.w} ${m.h}">${m.dessin}</svg>`)}")}\n`);
+}
+$('#pile').innerHTML = PAGNES.map(p => `<li><button type="button" class="t-${p.id}" data-id="${p.id}" aria-label="${p.nom}, ${p.dit}"><span class="plis">${[0, 1, 2, 3].map(i => `<i style="--i:${i}"></i>`).join('')}</span><span class="nom">${p.nom}</span><span class="fiche"><strong>${p.nom}</strong>${p.dit}</span></button></li>`).join('');
+$('#pastilles').innerHTML = PAGNES.map(p => `<button type="button" class="tissu t-${p.id}" data-id="${p.id}" aria-label="${p.nom}"></button>`).join('');
+
+function peindre() {
+  const p = trouve(choix), m = p.motif, r = document.documentElement.style;
+  r.setProperty('--fond', p.fond); r.setProperty('--encre', p.encre); r.setProperty('--uni', p.uni); $('meta[name=theme-color]').content = p.fond;
+  $$('#pile button').forEach(b => b.setAttribute('aria-expanded', b.dataset.id === choix)); $$('#pastilles button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === choix));
+  $('#defs').innerHTML = `<pattern id="etoffe" width="${m.w}" height="${m.h}" patternUnits="userSpaceOnUse" patternTransform="translate(150 60) scale(.52) translate(${-m.w / 2} 0)">${m.dessin}</pattern>`; $$('.t').forEach(e => e.setAttribute('fill', 'url(#etoffe)'));
+  $('#legende').textContent = `Longueur pour ${p.nom}`; $$('#coupes button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.y === yards)); $('#conseil').textContent = CONSEILS[yards]; $('#prix').textContent = francs(p.prix / 6 * yards);
+}
+function compter() {
+  const total = panier.reduce((s, l) => s + l.prix * l.n, 0); $('#nombre').textContent = panier.reduce((s, l) => s + l.n, 0); $('#total').textContent = francs(total); $('#recu').textContent = '';
+  $('#lignes').innerHTML = panier.length ? panier.map((l, i) => `<li><i class="tissu t-${l.id}"></i><div><b>${trouve(l.id).nom}</b><span>${l.yards}\u00a0yards, ${francs(l.prix)}</span></div><div class="combien"><button type="button" data-l="${i}" data-d="-1" aria-label="Retirer ${trouve(l.id).nom}">−</button><output>${l.n}</output><button type="button" data-l="${i}" data-d="1" aria-label="Ajouter ${trouve(l.id).nom}">+</button></div></li>`).join('') : '<li style="display:block">Votre commande est vide. Dépliez un pagne et choisissez sa longueur.</li>';
+  const nom = $('#nom').value.trim(); $('#envoyer').disabled = !panier.length; $('#envoyer').style.opacity = panier.length ? 1 : .4;
+  $('#message').hidden = !panier.length; $('#message').textContent = `Bonjour Rangi${nom ? `, je suis ${nom}` : ''}. Je voudrais\u00a0:\n${panier.map(l => `${l.n} × ${trouve(l.id).nom}, ${l.yards}\u00a0yards`).join('\n')}\nTotal\u00a0: ${francs(total)}\nLivraison\u00a0: ${$('#commune').value}`;
+}
+const deplier = e => { const b = e.target.closest('[data-id]'); if (b) { choix = b.dataset.id; peindre(); } };
+$('#pile').addEventListener('click', deplier); $('#pastilles').addEventListener('click', deplier);
+$('#coupes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { yards = +b.dataset.y; peindre(); } });
+$('#ajouter').addEventListener('click', () => { const l = panier.find(l => l.id === choix && l.yards === yards); l ? l.n++ : panier.push({ id: choix, yards, n: 1, prix: trouve(choix).prix / 6 * yards }); compter(); $('#commande').showModal(); });
+$('#ouvrir').addEventListener('click', () => { compter(); $('#commande').showModal(); }); $('#fermer').addEventListener('click', () => $('#commande').close());
+$('#commande').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); const b = e.target.closest('[data-l]'); if (b) { const l = panier[b.dataset.l]; l.n += +b.dataset.d; if (!l.n) panier.splice(b.dataset.l, 1); compter(); } });
+$('#nom').addEventListener('input', compter); $('#commune').addEventListener('change', compter);
+$('#envoyer').addEventListener('click', () => { $('#recu').textContent = 'Démonstration\u00a0: rien n\'a été envoyé. Sur un vrai site, WhatsApp s\'ouvrirait avec ce message.'; $('#recu').scrollIntoView({ block: 'nearest' }); });
+/* ouvert ou fermé, à l'heure de Lubumbashi (UTC+2 toute l'année) */
+const ici = new Date(Date.now() + 72e5), heure = ici.getUTCHours(); $('#etat').textContent = `Le magasin est ${ici.getUTCDay() && heure >= 8 && heure < 18 ? 'ouvert' : 'fermé'}.`;
+peindre(); compter();
+}
+</script>
+</body>
+</html>
